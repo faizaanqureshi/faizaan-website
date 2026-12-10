@@ -105,3 +105,13 @@ It’s important to have budgets per attempt, because with AI systems there’s 
 Each attempt gets 15 minutes, 100 model calls and 600k tokens, whichever runs out first. Most runs finish in 4 to 6 minutes, so 15 gives a hard job plenty of room without letting a stuck one run forever. There are smaller tripwires too: if the agent goes three responses without actually doing anything, or hits the same failure three times in a row, it stops. On its last round it’s told plainly to submit or flag what’s left for a person.
 
 When it does stop, it says why in plain language and keeps the work it already saved, so a person can pick it up or run it again without starting from zero.
+
+## No proof, no finish
+
+When you’re building AI for professional firms dealing with financial documents and figures that carry real weight if they’re wrong, you can’t afford model hallucination or made-up figures.
+
+To stop that in its tracks, we built strict guardrails. The agent can’t finish until it cites proof for every item on its plan, and it can’t skip an item or make one up. A separate agent is then responsible for vouching that the work is accurate to its citations.
+
+So the model errs on the side of caution. It would rather hand over work that’s incomplete than work that’s complete but obviously wrong, because wrong work is what destroys customer trust.
+
+And when you want to build meta systems where firms run these flows automatically, with fewer people in the loop, every misquote costs a lot more in trust than every incomplete piece of work.
