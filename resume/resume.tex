@@ -1,80 +1,121 @@
-\documentclass[letterpaper,10pt]{article}
-\usepackage[top=0.42in,bottom=0.38in,left=0.5in,right=0.5in]{geometry}
+\documentclass[letterpaper,11pt]{article}
 \usepackage{fontspec}
-\setmainfont{Helvetica Neue}[BoldFont={Helvetica Neue Bold}]
-\usepackage[hidelinks]{hyperref}
-\usepackage{enumitem}
+\setmainfont{SourceSansPro}[Scale=0.97, Extension=.otf, UprightFont=*-Regular, BoldFont=*-Bold, ItalicFont=*-RegularIt, BoldItalicFont=*-BoldIt]
+\usepackage{fontawesome5}
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
 \usepackage{titlesec}
-\usepackage{xcolor}
-\definecolor{accent}{HTML}{C2410C}
-\definecolor{muted}{HTML}{555555}
-\pagestyle{empty}
-\setlength{\parindent}{0pt}
-\linespread{1.0}
-\titleformat{\section}{\color{accent}\bfseries\footnotesize}{}{0pt}{}[\vspace{-6pt}\color{lightgray}\rule{\linewidth}{0.4pt}]
-\titlespacing*{\section}{0pt}{7pt}{4pt}
-\setlist[itemize]{leftmargin=11pt,itemsep=1.2pt,topsep=2pt,parsep=0pt,label={\color{muted}\textbullet}}
-\newcommand{\role}[4]{\textbf{#1}\hfill{\color{muted}#3}\\{\small #2}\hfill{\small\color{muted}#4}\vspace{-1pt}}
-\newcommand{\proj}[3]{\textbf{#1}\,{\small\color{muted}\textbar\ #2}\hfill{\color{muted}#3}\vspace{-1pt}}
-\begin{document}\small
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{tabularx}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\addtolength{\oddsidemargin}{-0.55in}
+\addtolength{\evensidemargin}{-0.55in}
+\addtolength{\textwidth}{1.1in}
+\addtolength{\topmargin}{-0.7in}
+\addtolength{\textheight}{1.4in}
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+\titleformat{\section}{\vspace{-5pt}\scshape\raggedright\large}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+\newcommand{\resumeItem}[1]{\item\small{#1 \vspace{-2pt}}}
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small #3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[itemsep=0pt]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+\begin{document}
 
 \begin{center}
-{\LARGE\bfseries Faizaan Qureshi}\\[3pt]
-{\small New York, NY \;\textbar\; \href{mailto:qfaizaan@gmail.com}{qfaizaan@gmail.com} \;\textbar\; +1 647-447-4933 \;\textbar\; \href{https://faizaanqureshi.com}{faizaanqureshi.com} \;\textbar\; \href{https://linkedin.com/in/faizaan-qureshi}{LinkedIn} \;\textbar\; \href{https://github.com/faizaanqureshi}{GitHub} \;\textbar\; \href{https://x.com/FaizaanQureshi_}{X}}
+  {\Huge \scshape \textbf{Faizaan Qureshi}} \\ \vspace{3pt}
+  \small
+  \faPhone*\ \underline{+1 647-447-4933} ~~
+  \href{mailto:qfaizaan@gmail.com}{\faEnvelope\ \underline{qfaizaan@gmail.com}} ~~
+  \href{https://linkedin.com/in/faizaan-qureshi}{\faLinkedin\ \underline{faizaan-qureshi}} ~~
+  \href{https://github.com/faizaanqureshi}{\faGithub\ \underline{faizaanqureshi}} ~~
+  \href{https://faizaanqureshi.com}{\faGlobe\ \underline{faizaanqureshi.com}}
 \end{center}
-\vspace{-6pt}
+\vspace{-8pt}
 
-\section{EXPERIENCE}
+\section{Experience}
+\resumeSubHeadingListStart
 
-\role{Distyl AI}{AI Engineer}{Aug 2026 -- Present}{New York, NY}
-\begin{itemize}
-\item Forward-deployed on a large US health insurer's prior-authorization AI, which processes \textbf{5--10k cases a night}; own features end to end, from client contract to on-call. Flew to Atlanta to work on site with the client: demos and release testing with their engineers.
-\item Inherited a stalled model-performance dashboard and shipped it in \textbf{18 days}: replaced a planned 9-stage pipeline with 3 insert-only, self-healing workers, an LLM mismatch-analysis pipeline and PHI tokenized at rest behind a fail-closed access gate (\textbf{12 PRs, 202 tests}).
-\item Took it live in production, where clinicians use it to review model decisions: traced missing clinician data across \textbf{202,899} result lines to a parent/child execution join, and fixed a quadratic query plan that killed the nightly run at 1 hour (\textbf{15 min $\rightarrow$ 8 s} query, full pipeline \textbf{$\sim$14 min}).
-\item Evaluated before changing model behaviour: an eval of the mismatch analyzer on 141 cases exposed \textbf{$\sim$22\% label noise} in legacy ground truth; a decision-logic fix was gated on replaying \textbf{344 production outputs} with zero unintended changes.
-\item Built a production dry-run so post-deploy checks no longer wait on the client: the full clinical AI pipeline runs end to end without delivering results; demoed live to the client.
-\item Led the Okta access-control migration through production go-live, root-causing each outage instead of rolling back; caught a mis-keyed mapping sheet that would have left 150 systems unmapped.
+\resumeSubheading{Distyl AI}{Aug 2026 -- Present}{AI Engineer}{New York, NY}
+\resumeItemListStart
+\resumeItem{Forward-deployed on a large US health insurer's prior-authorization AI, which processes \textbf{5--10k cases a night}; own features end to end, from client contract to on-call. Flew to Atlanta to work on site with the client: demos and release testing with their engineers.}
+\resumeItem{Inherited a stalled model-performance dashboard and shipped it in \textbf{18 days}: replaced a planned 9-stage pipeline with \textbf{3 self-healing workers}, an \textbf{LLM mismatch-analysis pipeline} and PHI tokenized at rest behind a fail-closed access gate (12 PRs, 202 tests).}
+\resumeItem{Took it live in production, where clinicians use it to review model decisions: traced missing clinician data across \textbf{202,899} result lines to a parent/child execution join, and fixed a quadratic query plan that killed the nightly run at 1 hour (\textbf{15 min $\rightarrow$ 8 s} query, full pipeline \textbf{$\sim$14 min}).}
+\resumeItem{Evaluated before changing model behaviour: an eval of the mismatch analyzer on 141 cases exposed \textbf{$\sim$22\% label noise} in legacy ground truth; a decision-logic fix was gated on \textbf{replaying 344 production outputs} with zero unintended changes.}
+\resumeItem{Built a \textbf{production dry-run} so post-deploy checks no longer wait on the client, and led the \textbf{Okta access-control migration} through production go-live, root-causing each outage instead of rolling back.}
+\resumeItemListEnd
+
+\resumeSubheading{Casca (YC S23)}{Feb 2025 -- Jan 2026}{Software Engineer}{San Francisco, CA}
+\resumeItemListStart
+\resumeItem{Owned the \textbf{compliance reporting platform} for 5--10 large SBA banks (TypeScript, tRPC, Prisma, PostgreSQL, Next.js); cut report creation from hand-coded builds to \textbf{$\sim$10 minutes} with a metadata-driven report builder over customer-defined schemas.}
+\resumeItem{Built an \textbf{AI layer} that generates complete reports (measures, joins, tables, charts) from natural language, images and existing report files.}
+\resumeItem{Worked \textbf{forward-deployed} with the design-partner bank over several on-site trips to Wilmington, NC; built an offline geospatial pipeline (Census TIGER $\rightarrow$ MBTiles $\rightarrow$ S3/Mapbox) for sub-second compliance maps.}
+\resumeItemListEnd
+
+\resumeSubheading{Interac Corp.}{Jan 2024 -- Apr 2024}{Back-End Software Developer Intern}{Toronto, ON}
+\resumeItemListStart
+\resumeItem{Raised test coverage from \textbf{40\% to 80\%} across 4 payment microservices and cut production defects \textbf{30\%}; implemented token-based access controls in Spring Boot APIs for PCI DSS compliance.}
+\resumeItemListEnd
+
+\resumeSubheading{OMERS}{Sep 2024 -- Dec 2024 \textbar\ Jan 2023 -- Apr 2023}{Full-Stack (2024) and Back-End (2023) Software Engineer Intern}{Toronto, ON}
+\resumeItemListStart
+\resumeItem{Built the redesigned member pension dashboard (Next.js, tRPC, Nest.js) and pension-termination APIs handling fund transfers (Java, Spring Boot, PostgreSQL).}
+\resumeItemListEnd
+\resumeSubHeadingListEnd
+
+\section{Projects}
+\resumeSubHeadingListStart
+\resumeProjectHeading{\textbf{Compozor} $|$ \emph{Founder, AI employee for professional firms} $|$ \href{https://compozor.com}{\underline{compozor.com}}}{Jul 2026 -- Present}
+\resumeItemListStart
+\resumeItem{AI agent that works a firm's inbox and runs its workflows end to end, \textbf{in use at 2 firms}; $\sim$\textbf{82k lines} of Python (FastAPI, PostgreSQL, OpenAI), \textbf{2,500+ tests}.}
+\resumeItem{Every extracted field carries a \textbf{quote verified in code}, and free deterministic checks run before an \textbf{independent model reviewer}; \textbf{durable agent runs} (leased jobs, fenced checkpoints, crash-proof budgets) and compaction that keeps the \textbf{prompt cache} hitting.}
+\resumeItem{\textbf{86-case eval suite} (hard checks in code plus model rubric, recorded calls for free reruns) and a quality dashboard scored from what staff actually do with the agent's work.}
+\resumeItemListEnd
+\resumeProjectHeading{\textbf{Mirch} $|$ \emph{Solo builder, dish-level food recommender} $|$ \href{https://mirch.app}{\underline{mirch.app}}}{Sep 2025 -- Present}
+\resumeItemListStart
+\resumeItem{\textbf{256 diners} and \textbf{687 dish ratings} across \textbf{470 restaurants} in two months, invite-only; shipped to the App Store (Android in testing) from one Next.js + Capacitor codebase, with \textbf{embedding-based taste profiles} ranking every menu in SQL.}
+\resumeItem{Built a 24-diner simulator to test ranking ideas (lift \textbf{30\% $\rightarrow$ 37\%}); on real data, liked dish in top three \textbf{31\%} vs 14\% chance, with every change judged against an average-diner control.}
+\resumeItemListEnd
+\resumeSubHeadingListEnd
+
+\section{Education}
+\resumeSubHeadingListStart
+\resumeProjectHeading{\textbf{University of Waterloo} $|$ \emph{Honours Bachelor of Computer Science, Artificial Intelligence Specialization}}{2026}
+\resumeProjectHeading{\textbf{Wilfrid Laurier University} $|$ \emph{Honours BBA, President's Gold Scholarship (double degree)}}{2026}
+\resumeSubHeadingListEnd
+
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0.15in, label={}]
+\small{\item{
+\textbf{AI}{: LLM agents and tool use, evals (rubrics, replay, offline simulation), RAG and embeddings, prompt caching, model verification} \\
+\textbf{Languages}{: Python, TypeScript, SQL, Java, C++} \\
+\textbf{Systems}{: FastAPI, Next.js, React, PostgreSQL/pgvector, Supabase, Docker, AWS, Helm}
+}}
 \end{itemize}
-
-\role{Casca (YC S23)}{Software Engineer}{Feb 2025 -- Jan 2026}{San Francisco, CA}
-\begin{itemize}
-\item Owned the compliance reporting platform for 5--10 large SBA banks (TypeScript, tRPC, Prisma, Postgres, Next.js); cut report creation from hand-coded builds to \textbf{$\sim$10 minutes} with a metadata-driven report builder over customer-defined schemas.
-\item Built an AI layer that generates complete reports (measures, joins, tables, charts) from natural language, images and existing report files.
-\item Worked forward-deployed with the design-partner bank, iterating with bankers over several on-site trips to Wilmington, NC; built an offline geospatial pipeline (Census TIGER $\rightarrow$ LMI $\rightarrow$ MBTiles $\rightarrow$ S3/Mapbox) for sub-second compliance maps.
-\end{itemize}
-
-\role{Interac Corp.}{Back-End Software Developer Intern}{Jan 2024 -- Apr 2024}{Toronto, ON}
-\begin{itemize}
-\item Raised test coverage from \textbf{40\% to 80\%} across 4 payment microservices and cut production defects \textbf{30\%}; implemented token-based access controls in Spring Boot APIs for PCI DSS compliance.
-\end{itemize}
-
-\role{OMERS}{Full-Stack (2024) and Back-End (2023) Software Engineer Intern}{Jan 2023 -- Apr 2023, Sep 2024 -- Dec 2024}{Toronto, ON}
-\begin{itemize}
-\item Built the redesigned member pension dashboard (Next.js, tRPC, Nest.js) and pension-termination APIs handling fund transfers (Java, Spring Boot, Postgres).
-\end{itemize}
-
-\section{PROJECTS}
-
-\proj{Compozor}{Founder \textbar\ AI employee for professional firms \textbar\ \href{https://compozor.com}{compozor.com}}{Jul 2026 -- Present}
-\begin{itemize}
-\item AI agent that works a firm's inbox and runs its workflows end to end, \textbf{in use at 2 firms}; $\sim$\textbf{82k lines} of Python (FastAPI, Postgres, OpenAI), \textbf{2,500+ tests}.
-\item Every extracted field carries a quote verified in code; deterministic preflight runs before an independent model reviewer, and outbound email passes a separate safety review.
-\item Durable agent runs with leased jobs, fenced checkpoints and hard budgets that survive crashes; history compaction that keeps a stable prefix so the prompt cache keeps hitting.
-\item 86-case eval suite (hard checks in code plus model rubric, recorded calls for free reruns) and a quality dashboard scored from what staff actually do with the agent's work.
-\end{itemize}
-
-\proj{Mirch}{Solo builder \textbar\ dish-level food recommender \textbar\ \href{https://mirch.app}{mirch.app}}{Sep 2025 -- Present}
-\begin{itemize}
-\item \textbf{256 diners} and \textbf{687 dish ratings} across \textbf{470 restaurants} in two months, invite-only; shipped to the App Store (Android in testing) from one Next.js + Capacitor codebase, with embedding-based taste profiles ranking every menu in SQL.
-\item Built a 24-diner simulator to test ranking ideas (lift \textbf{30\% $\rightarrow$ 37\%}); on real data, liked dish in top three \textbf{31\%} vs 14\% chance, with every change judged against an average-diner control.
-\end{itemize}
-
-\section{EDUCATION}
-\textbf{University of Waterloo} --- Honours Bachelor of Computer Science, Artificial Intelligence Specialization\hfill{\color{muted}2026}\\
-\textbf{Wilfrid Laurier University} --- Honours BBA, President's Gold Scholarship (double degree)\hfill{\color{muted}2026}
-
-\section{SKILLS}
-\textbf{AI:} LLM agents and tool use, evals (rubrics, replay, offline simulation), RAG and embeddings, prompt caching, model verification\\
-\textbf{Languages:} Python, TypeScript, SQL, Java, C++ \;\textbar\; \textbf{Systems:} FastAPI, Next.js, Postgres/pgvector, Supabase, Docker, AWS, Helm
 
 \end{document}
