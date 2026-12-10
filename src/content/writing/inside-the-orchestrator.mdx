@@ -7,6 +7,8 @@ draft: false
 
 import Flow from '../../components/Flow.astro';
 
+Compozor is an AI employee for professional firms. Accountants, immigration consultants and other small firms describe their work in plain language, and Compozor collects what it needs from clients, does the work and hands it back for review. The part that actually does the work is what we call the orchestrator.
+
 ## Where it started
 
 The first version of the workflow agent shipped on September 18. It was very simple, more or less one monolithic agent. A firm wrote instructions in plain language, and once a client had sent everything, the agent ran them: one small model (gpt-5-mini), a sandbox to run code in, and four tools. It could list the client's documents, read one, finish, or flag the work for a person. There was a hard cap of 12 rounds, because a model can't be trusted to wrap up on its own.
