@@ -1,6 +1,6 @@
 ---
 title: "Inside the orchestrator"
-description: "How Compozor's workflow agent went from one model with four tools to a system that plans, checks its own work and survives a crash."
+description: "How Compozor’s workflow agent went from one model with four tools to a system that plans, checks its own work and survives a crash."
 date: 2026-12-10
 draft: true
 ---
@@ -21,12 +21,21 @@ And every retry started from zero. If one page was wrong, the agent redid the wh
 
 So every one of those problems became a piece of what the orchestrator is now:
 
-- **Little context:** each run starts from a snapshot of the client, the firm's knowledge and its work samples, and the agent has 18 tools to read, search, extract, transform, and build or edit Office files and reports, instead of four.
-- **No plan:** the firm's instructions compile into a plan with a list of what the finished work must include. The agent can't finish without citing evidence for every item on it.
-- **No sources:** every value it extracts has to quote where it came from, and code checks that the quote is really in the document.
-- **Nothing checked it:** free checks in code run first (files, numbers, formulas, every rendered page), and only clean work goes to a second, independent model for review. A person never gets unchecked work.
-- **Retries from zero:** the reviewer returns every defect at once, and the agent fixes just those, up to three times. Extraction is saved per document, so a retry doesn't pay to read the same file twice.
-- **No stopping rule:** each attempt has a budget of 15 minutes, 100 model calls and 600k tokens, and it stops with a plain reason, not silently, when it's stuck.
+| The first version | The orchestrator now |
+|---|---|
+| **Little context.** Ran on whatever it was given at the start. | Each run starts from a snapshot of the client, the firm’s knowledge and its work samples, with 18 tools to read, search, extract, transform, and build or edit Office files and reports. |
+| **No plan.** One shot, one output. | The firm’s instructions compile into a plan listing what the finished work must include. The agent can’t finish without citing evidence for every item. |
+| **No sources.** Numbers with nothing behind them. | Every extracted value quotes where it came from, and code checks that the quote is really in the document. |
+| **Nothing checked it.** Work moved on unreviewed. | Free checks in code run first (files, numbers, formulas, every rendered page). Only clean work goes to a second, independent model for review. |
+| **Retries from zero.** One wrong page meant redoing the whole job. | The reviewer returns every defect at once and the agent fixes just those, up to three times. Extraction is saved per document, so a retry never pays to read the same file twice. |
+| **No stopping rule.** Only a cap of 12 rounds. | Each attempt has a budget of 15 minutes, 100 model calls and 600k tokens, and stops with a plain reason, never silently. |
+
+> A person never gets unchecked work.
+
+<figure>
+  <img src="/writing/orchestrator-run.jpg" alt="A finished Compozor run: checked against the firm's instructions, with the output file, Approve, and 3 of 3 checks passed" width="2053" height="1228" loading="lazy" />
+  <figcaption>A finished run waiting for a person: the output, where the numbers came from, and the checks it passed. Demo data.</figcaption>
+</figure>
 
 Most of that was built in the week after the first version shipped. Running it on real documents made the gaps obvious fast.
 
