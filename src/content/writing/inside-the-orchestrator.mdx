@@ -73,3 +73,13 @@ Going horizontal is a risk for a startup, and it’s a marketing challenge. But 
 The guardrail that made the biggest difference is the step where the orchestrator assesses its own output for quality. By finding the issues in a document before anyone sees it, it removes the obvious mistakes and delivers a much more polished final result.
 
 The one thing you don’t want is agents producing sloppy, one-shot output. It’s great to have an automated, separate step that’s responsible for looking at that output, and whose sole job is to verify that the information is accurate and sourced: cited to a specific number or page.
+
+Here’s how that step works.
+
+**Free checks first, then a second model.** Code checks the cheap things before any model is involved: the files exist, the numbers and formulas hold, and every page renders. Only work that passes goes to a separate reviewer model. That keeps review cheap, because the reviewer’s time is never spent on a broken file.
+
+**Every defect at once.** The checks return every problem they find in one report, so the agent fixes them all in a single pass instead of one per round. It gets up to three passes.
+
+**Formatting can’t eat a real retry.** Rejections from the code checks are counted separately, up to four, so a clipped table doesn’t use up one of the three revisions the reviewer grants.
+
+**Sources are checked, not trusted.** Every value the agent extracts carries the exact text it came from and the page it’s on. On text pages, code checks that the text is really there. If the agent normalizes a date or fills in a default, the value is rejected and it has to copy the original.
