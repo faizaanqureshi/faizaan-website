@@ -28,11 +28,11 @@
 
 \role{Distyl AI}{AI Engineer}{Aug 2026 -- Present}{New York, NY}
 \begin{itemize}
-\item Forward-deployed on production LLM systems for a large US health insurer's prior-authorization AI, owning features end to end from client contract to on-call: \textbf{60+ PRs merged} across backend, frontend and infrastructure in four months.
+\item Forward-deployed on a large US health insurer's prior-authorization AI, which processes \textbf{5--10k cases a night}; own features end to end, from client contract to on-call, across backend, frontend and infrastructure.
 \item Inherited a stalled model-performance dashboard and shipped it in \textbf{18 days}: replaced a planned 9-stage pipeline with 3 insert-only, self-healing workers, an LLM mismatch-analysis pipeline and PHI tokenized at rest behind a fail-closed access gate (\textbf{12 PRs, 202 tests}).
-\item Took it live in production: traced missing clinician data across \textbf{202,899} result lines to a parent/child execution join, and fixed a quadratic query plan that killed the nightly run at 1 hour (\textbf{15 min $\rightarrow$ 8 s} query, full pipeline \textbf{$\sim$14 min}).
+\item Took it live in production, where clinicians use it to review model decisions: traced missing clinician data across \textbf{202,899} result lines to a parent/child execution join, and fixed a quadratic query plan that killed the nightly run at 1 hour (\textbf{15 min $\rightarrow$ 8 s} query, full pipeline \textbf{$\sim$14 min}).
 \item Evaluated before changing model behaviour: an eval of the mismatch analyzer on 141 cases exposed \textbf{$\sim$22\% label noise} in legacy ground truth; a decision-logic fix was gated on replaying \textbf{344 production outputs} with zero unintended changes.
-\item Built a production dry-run so the team can smoke-test the clinical AI pipeline without delivering results to the client, rate-limit handling across the agent runtime and chat UI, and tree-wide cancellation for eval runs.
+\item Built a production dry-run so post-deploy checks no longer wait on the client: the full clinical AI pipeline runs end to end without delivering results; demoed live to the client.
 \item Led the Okta access-control migration through production go-live, root-causing each outage instead of rolling back; caught a mis-keyed mapping sheet that would have left 150 systems unmapped.
 \end{itemize}
 
@@ -57,7 +57,7 @@
 
 \proj{Compozor}{Founder \textbar\ AI employee for professional firms \textbar\ \href{https://compozor.com}{compozor.com}}{Jul 2026 -- Present}
 \begin{itemize}
-\item Agent that works a firm's inbox and runs its workflows end to end; $\sim$\textbf{82k lines} of Python (FastAPI, Postgres, OpenAI), \textbf{2,500+ tests}.
+\item AI agent that works a firm's inbox and runs its workflows end to end, \textbf{in use at 2 firms}; $\sim$\textbf{82k lines} of Python (FastAPI, Postgres, OpenAI), \textbf{2,500+ tests}.
 \item Every extracted field carries a quote verified in code; deterministic preflight runs before an independent model reviewer, and outbound email passes a separate safety review.
 \item Durable agent runs with leased jobs, fenced checkpoints and hard budgets that survive crashes; history compaction that keeps a stable prefix so the prompt cache keeps hitting.
 \item 86-case eval suite (hard checks in code plus model rubric, recorded calls for free reruns) and a quality dashboard scored from what staff actually do with the agent's work.
@@ -65,7 +65,7 @@
 
 \proj{Mirch}{Solo builder \textbar\ dish-level food recommender \textbar\ \href{https://mirch.app}{mirch.app}}{Sep 2025 -- Present}
 \begin{itemize}
-\item Shipped to the App Store (Android in testing) from one Next.js + Capacitor codebase on Supabase; embedding-based taste profiles and ``taste twins'' rank every menu, in SQL.
+\item \textbf{256 diners} and \textbf{687 dish ratings} across \textbf{470 restaurants} in two months, invite-only; shipped to the App Store (Android in testing) from one Next.js + Capacitor codebase, with embedding-based taste profiles ranking every menu in SQL.
 \item Built a 24-diner simulator to test ranking ideas (lift \textbf{30\% $\rightarrow$ 37\%}); on real data, liked dish in top three \textbf{31\%} vs 14\% chance, with every change judged against an average-diner control.
 \end{itemize}
 
@@ -75,6 +75,6 @@
 
 \section{SKILLS}
 \textbf{AI:} LLM agents and tool use, evals (rubrics, replay, offline simulation), RAG and embeddings, prompt caching, model verification\\
-\textbf{Languages:} Python, TypeScript, SQL, Java, C++ \;\textbar\; \textbf{Systems:} FastAPI, Next.js, Postgres/pgvector, Supabase, Docker, AWS, Helm, Datadog, Okta
+\textbf{Languages:} Python, TypeScript, SQL, Java, C++ \;\textbar\; \textbf{Systems:} FastAPI, Next.js, Postgres/pgvector, Supabase, Docker, AWS, Helm
 
 \end{document}
