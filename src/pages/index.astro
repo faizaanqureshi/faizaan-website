@@ -65,9 +65,9 @@ const education = [
       <img src="/profile.jpg" alt="Faizaan Qureshi" class="portrait rise" width="64" height="64" />
       <h1 class="rise rise-2">I build AI agents that do real work, and write about what it takes to make them reliable.</h1>
       <p class="lede rise rise-3">
-        AI Engineer at <span class="em">Distyl</span> in New York, taking LLM systems from prototype to production for a large healthcare client. Before that I was at{' '}
-        <span class="em">Casca</span> (YC S23), working on site with a bank to ship AI-generated compliance reports.
-        On my own I’ve built two products end to end: <a class="inline-link" href="#building">Compozor and Mirch</a>.
+        AI Engineer at <span class="em">Distyl</span> in New York, forward-deployed on a large health insurer’s AI that runs 5–10k prior-authorization cases a night.
+        Before that, <span class="em">Casca</span> (YC S23), on site with a bank shipping AI-generated compliance reports.
+        On my own I’ve shipped two products end to end: <a class="inline-link" href="#building">Compozor</a>, in use at two firms, and <a class="inline-link" href="/work/mirch">Mirch</a>, on the App Store.
       </p>
       <div class="rise rise-4"><AgentTrace /></div>
     </section>
@@ -95,20 +95,6 @@ const education = [
       </div>
     </section>
 
-    <section class="block rise rise-5">
-      <h2 class="label">Writing</h2>
-      <div>
-        {posts.length > 0 ? (
-          <>
-            <PostList posts={posts} />
-            <a href="/writing" class="all">All writing →</a>
-          </>
-        ) : (
-          <p class="muted soon">First notes on evaluating agents in production are on the way.</p>
-        )}
-      </div>
-    </section>
-
     <section class="block">
       <h2 class="label">Experience</h2>
       <ul class="rows">
@@ -125,6 +111,16 @@ const education = [
         ))}
       </ul>
     </section>
+
+    {posts.length > 0 && (
+      <section class="block">
+        <h2 class="label">Writing</h2>
+        <div>
+          <PostList posts={posts} />
+          <a href="/writing" class="all">All writing →</a>
+        </div>
+      </section>
+    )}
 
     <section class="block">
       <h2 class="label">Education</h2>
@@ -144,7 +140,7 @@ const education = [
     <section class="block">
       <h2 class="label">Elsewhere</h2>
       <p class="aside muted flush">
-        Toronto-raised, now in New York. Good food, the gym, and long drives with no plan.
+        Toronto-raised. Good food, the gym, and long drives with no plan.
         Always up for a conversation: <a class="inline-link" href="mailto:qfaizaan@gmail.com">qfaizaan@gmail.com</a>.
       </p>
     </section>
@@ -226,7 +222,6 @@ const education = [
     border-radius: 999px;
   }
 
-  .soon { margin: 0; font-size: 15px; }
   .all { display: inline-block; margin-top: 14px; font-size: 14px; color: var(--muted); transition: color 0.15s ease; }
   .all:hover { color: var(--text); }
 

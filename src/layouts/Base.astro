@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
+import { getPosts } from '../lib/posts';
 
 interface Props {
   title?: string;
@@ -22,6 +23,7 @@ const fullTitle = title ? `${title} · ${SITE_TITLE}` : SITE_TITLE;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const image = new URL(ogImage, Astro.site);
 const path = Astro.url.pathname;
+const hasWriting = (await getPosts()).length > 0;
 ---
 <!doctype html>
 <html lang="en">
@@ -59,7 +61,7 @@ const path = Astro.url.pathname;
     <header class="wrap site-header">
       <a href="/" class="mark" aria-label="Home">Faizaan Qureshi</a>
       <nav>
-        <a href="/writing" class:list={[{ active: path.startsWith('/writing') }]}>Writing</a>
+        {hasWriting && <a href="/writing" class:list={[{ active: path.startsWith('/writing') }]}>Writing</a>}
         <a href="/Faizaan%20Qureshi%20Resume.pdf" target="_blank" rel="noopener">Résumé</a>
       </nav>
     </header>
