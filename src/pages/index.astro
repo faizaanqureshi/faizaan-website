@@ -34,11 +34,24 @@ const projects = [
 ];
 
 const experience = [
-  { company: 'Distyl', logo: '/distyl.jpeg', role: 'AI Engineer', years: '2026 —' },
-  { company: 'Casca', note: 'YC S23', logo: '/casca.jpeg', role: 'Software Engineer', years: '2025' },
-  { company: 'OMERS', logo: '/omers.png', role: 'Full-Stack Engineer Intern', years: '2024' },
-  { company: 'Interac', logo: '/interac.png', role: 'Back-End Developer Intern', years: '2024' },
-  { company: 'OMERS', logo: '/omers.png', role: 'Back-End Engineer Intern', years: '2023' },
+  {
+    company: 'Distyl', logo: '/distyl.jpeg', role: 'AI Engineer', years: '2026 —',
+    points: [
+      'Forward-deployed on a large health insurer’s prior-authorization AI, which runs 5–10k cases a night.',
+      'Shipped the dashboard clinicians use to review the model’s decisions in 18 days, then took it live: fixed a production join across 202,899 result lines and brought the nightly run from a one-hour timeout to about 14 minutes.',
+      'Changes to how the model decides ship only after replaying real production outputs to prove nothing else moves.',
+    ],
+  },
+  {
+    company: 'Casca', note: 'YC S23', logo: '/casca.jpeg', role: 'Software Engineer', years: '2025',
+    points: [
+      'Owned the compliance reporting platform for SBA lenders. Building a report went from hand-coded work to about 10 minutes.',
+      'Built the AI layer that drafts a complete report from a sentence, an image or an old report, working on site with the design-partner bank.',
+    ],
+  },
+  { company: 'OMERS', logo: '/omers.png', role: 'Full-Stack Engineer Intern', years: '2024', points: ['Built the redesigned member pension dashboard.'] },
+  { company: 'Interac', logo: '/interac.png', role: 'Back-End Developer Intern', years: '2024', points: ['Doubled test coverage across 4 payment services (40% to 80%); production defects fell 30%.'] },
+  { company: 'OMERS', logo: '/omers.png', role: 'Back-End Engineer Intern', years: '2023', points: ['Built the APIs behind pension terminations and fund transfers.'] },
 ];
 
 const education = [
@@ -105,6 +118,9 @@ const education = [
             <span class="row-main">{e.company}{e.note && <span class="note">{e.note}</span>}</span>
             <span class="row-sub">{e.role}</span>
             <span class="row-years">{e.years}</span>
+            {e.points.length > 1
+              ? <ul class="row-points">{e.points.map((pt) => <li>{pt}</li>)}</ul>
+              : <p class="row-detail">{e.points[0]}</p>}
           </li>
         ))}
       </ul>
@@ -229,9 +245,15 @@ const education = [
   .note { margin-left: 8px; font-size: 12px; font-weight: 400; color: var(--faint); }
   .row-sub { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .row-years { color: var(--faint); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+  .rows li:has(.row-detail, .row-points) { padding: 14px 0; }
+  .row-detail, .row-points { grid-column: 2 / -1; margin: 4px 0 0; color: var(--muted); font-size: 14.5px; line-height: 1.6; }
+  .row-points { padding: 0; list-style: none; display: grid; gap: 4px; }
+  .rows .row-points li { display: block; padding: 0 0 0 14px; border: 0; font-size: inherit; position: relative; }
+  .rows .row-points li::before { content: ''; position: absolute; left: 0; top: 0.72em; width: 5px; height: 1px; background: var(--faint); }
   @media (max-width: 520px) {
     .rows li { grid-template-columns: 22px 1fr auto; row-gap: 2px; }
     .row-sub { grid-column: 2 / 4; grid-row: 2; font-size: 14px; }
+    .row-detail, .row-points { grid-column: 1 / -1; }
   }
   .aside { margin: 14px 0 0; font-size: 14.5px; line-height: 1.65; }
   .aside.flush { margin-top: 0; font-size: 15px; }
