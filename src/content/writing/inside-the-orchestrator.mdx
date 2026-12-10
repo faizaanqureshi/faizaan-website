@@ -102,6 +102,6 @@ A lot of this came from real bugs. On day one, the first version was saving dupl
 
 It’s important to have budgets per attempt, because with AI systems there’s always a risk of malformed runs, and of outputs that can’t be verified and make it through the guards anyway. Instead of having the agent spin indefinitely and burn usage, it’s important to cut the task off where it makes sense.
 
-Each attempt gets 15 minutes, 100 model calls and 600k tokens, whichever runs out first. There are smaller tripwires too: if the agent goes three responses without actually doing anything, or hits the same failure three times in a row, it stops. On its last round it’s told plainly to submit or flag what’s left for a person.
+Each attempt gets 15 minutes, 100 model calls and 600k tokens, whichever runs out first. Most runs finish in 4 to 6 minutes, so 15 gives a hard job plenty of room without letting a stuck one run forever. There are smaller tripwires too: if the agent goes three responses without actually doing anything, or hits the same failure three times in a row, it stops. On its last round it’s told plainly to submit or flag what’s left for a person.
 
 When it does stop, it says why in plain language and keeps the work it already saved, so a person can pick it up or run it again without starting from zero.
