@@ -15,7 +15,7 @@ const { post, newer, older } = Astro.props;
 const { Content } = await render(post);
 const { title, description, date } = post.data;
 ---
-<Base title={title} description={description} ogImage={`/og/${post.id}.png`} article={{ date }}>
+<Base title={title} description={description} ogImage={`/og/${post.id}.png`} article={{ date }} wide>
   <article class="wrap">
     <header class="head">
       <p class="meta">
@@ -57,6 +57,7 @@ const { title, description, date } = post.data;
     letter-spacing: -0.022em;
     margin: 14px 0 0;
     text-wrap: balance;
+    max-width: 680px;
   }
   .dek {
     margin: 18px 0 0;
@@ -64,9 +65,10 @@ const { title, description, date } = post.data;
     line-height: 1.55;
     color: var(--muted);
     text-wrap: pretty;
+    max-width: 680px;
   }
   .end { margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--rule); }
-  .end p { margin: 0; font-size: 15px; line-height: 1.65; }
+  .end p { margin: 0; font-size: 15px; line-height: 1.65; max-width: 680px; }
   .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px; }
   .pager a { display: grid; gap: 4px; font-size: 15px; }
   .pager a:hover { color: var(--accent); }

@@ -93,6 +93,8 @@ img { max-width: 100%; height: auto; display: block; }
 .muted { color: var(--muted); }
 
 /* ---------- Article prose ---------- */
+/* Text keeps a readable measure; tables, figures and code use the full width. */
+.prose > :where(p, ul, ol, h2, h3, blockquote, hr) { max-width: 680px; }
 .prose {
   font-size: 17px;
   line-height: 1.75;
