@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PostList from '../components/PostList.astro';
+import AgentTrace from '../components/AgentTrace.astro';
 import { getPosts } from '../lib/posts';
 
 const posts = (await getPosts()).slice(0, 5);
@@ -53,6 +54,7 @@ const education = [
         <span class="em">Casca</span> (YC S23), working on site with a bank to ship AI-generated compliance reports.
         On my own I’ve built two products end to end: <a class="inline-link" href="#building">Compozor and Mirch</a>.
       </p>
+      <div class="rise rise-4"><AgentTrace /></div>
     </section>
 
     <section class="block rise rise-4" id="building">

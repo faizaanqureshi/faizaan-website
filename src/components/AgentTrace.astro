@@ -1,0 +1,162 @@
+---
+/**
+ * An animated, illustrative run of Compozor handling one client email.
+ * Demo data only. Reduced-motion users get the finished trace at once.
+ */
+const steps = [
+  { kind: 'in', title: 'Email from Ethan Walsh', body: 'Here are my T4 and RRSP slips for 2025. Anything else you need?', meta: '2 attachments' },
+  { kind: 'tool', tool: 'read_document', title: 'T4_2025_Walsh.pdf', body: 'Employment income 68,450.00 · box 14', check: 'Quote found on page 1' },
+  { kind: 'tool', tool: 'read_document', title: 'RRSP_receipt_2025.pdf', body: 'Contribution 6,000.00 · first 60 days', check: 'Quote found on page 1' },
+  { kind: 'tool', tool: 'list_client_documents', title: '2025 personal return', body: 'T4 · RRSP received. Still missing: T5 from the bank.' },
+  { kind: 'know', title: 'Firm knowledge', body: 'Ask once for every missing slip, in one email.' },
+  { kind: 'draft', title: 'Draft reply', body: 'Thanks Ethan, I have your T4 and RRSP receipt. One thing left: the T5 from your bank for 2025. Once that’s in, we can start your return.' },
+  { kind: 'verify', tool: 'communication_review', title: 'Second model checks the draft', checks: ['Every fact traced to a source', 'No price or advice promised', 'Matches the firm’s rules'] },
+  { kind: 'done', title: 'Ready for Priya to send', body: '1 tap to approve · 14 s end to end' },
+];
+---
+<figure class="trace" aria-label="Illustration: Compozor handling a client email, step by step">
+  <div class="chrome">
+    <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    <span class="chrome-title">compozor · run 4f2a</span>
+    <button class="replay" type="button" aria-label="Replay">Replay</button>
+  </div>
+  <ol class="steps">
+    {steps.map((s, i) => (
+      <li class={`step k-${s.kind}`} data-i={i}>
+        <span class="rail" aria-hidden="true"><span class="node"></span></span>
+        <div class="content">
+          <div class="head">
+            {s.tool && <code class="tool">{s.tool}</code>}
+            {s.kind === 'in' && <span class="tag">Inbox</span>}
+            {s.kind === 'draft' && <span class="tag">Writing</span>}
+            {s.kind === 'know' && <span class="tag">Retrieved</span>}
+            <span class="title">{s.title}</span>
+            {s.meta && <span class="meta">{s.meta}</span>}
+          </div>
+          {s.body && <p class="body" data-text={s.body}>{s.body}</p>}
+          {s.check && <p class="ok">✓ {s.check}</p>}
+          {s.checks && <ul class="checks">{s.checks.map((c) => <li>✓ {c}</li>)}</ul>}
+        </div>
+      </li>
+    ))}
+  </ol>
+  <figcaption>How Compozor handles a client email. Demo data; every step is a real part of the product.</figcaption>
+</figure>
+
+<script>
+  function run(root: HTMLElement) {
+    const steps = Array.from(root.querySelectorAll<HTMLLIElement>('.step'));
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let timers: number[] = [];
+    const clear = () => { timers.forEach(clearTimeout); timers = []; };
+    const later = (fn: () => void, ms: number) => timers.push(window.setTimeout(fn, ms));
+
+    const play = () => {
+      clear();
+      if (reduce) { steps.forEach((s) => s.classList.add('shown', 'settled')); return; }
+      steps.forEach((s) => s.classList.remove('shown', 'settled', 'active'));
+      let t = 300;
+      steps.forEach((step, i) => {
+        const body = step.querySelector<HTMLElement>('.body');
+        const full = body?.dataset.text ?? '';
+        const typing = step.classList.contains('k-draft');
+        later(() => {
+          steps[i - 1]?.classList.remove('active');
+          steps[i - 1]?.classList.add('settled');
+          step.classList.add('shown', 'active');
+          if (body && typing) {
+            body.textContent = '';
+            full.split(' ').forEach((word, w) => later(() => { body.textContent += (w ? ' ' : '') + word; }, w * 55));
+          }
+        }, t);
+        t += typing ? full.split(' ').length * 55 + 500 : step.classList.contains('k-verify') ? 1300 : 850;
+      });
+      later(() => { steps.at(-1)?.classList.replace('active', 'settled'); }, t);
+    };
+
+    root.querySelector('.replay')?.addEventListener('click', play);
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { play(); io.disconnect(); } }, { threshold: 0.2 });
+    io.observe(root);
+  }
+  document.querySelectorAll<HTMLElement>('.trace').forEach(run);
+</script>
+
+<style>
+  .trace {
+    --ink: #13201f;
+    --paper: #fcfcfa;
+    --line: #e7e5df;
+    --grid: #f1efea;
+    --green: #2f6f4f;
+    --amber: #b7791f;
+    margin: 40px 0 0;
+    border-radius: 14px;
+    background:
+      linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 28px 28px,
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 28px 28px,
+      var(--paper);
+    background-blend-mode: normal;
+    box-shadow: 0 0 0 1px var(--rule), 0 1px 2px rgb(0 0 0 / 0.04), 0 24px 48px -24px rgb(19 32 31 / 0.25);
+    overflow: hidden;
+    color: var(--ink);
+  }
+  @media (prefers-color-scheme: dark) {
+    .trace { --ink: #e9ece9; --paper: #161917; --line: #212522; --grid: #1b1e1c; --green: #6fbf8f; --amber: #e0a94a; }
+  }
+  .chrome {
+    display: flex; align-items: center; gap: 6px;
+    padding: 10px 14px;
+    background: color-mix(in srgb, var(--paper) 80%, transparent);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(6px);
+  }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+  .chrome-title { margin-left: 8px; font: 12px var(--mono); color: var(--muted); }
+  .replay {
+    margin-left: auto; font: 500 12px var(--sans); color: var(--muted);
+    background: none; border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; cursor: pointer;
+  }
+  .replay:hover { color: var(--ink); }
+
+  .steps { list-style: none; margin: 0; padding: 18px 18px 6px; min-height: 452px; }
+  .step {
+    display: grid; grid-template-columns: 18px 1fr; column-gap: 12px;
+    opacity: 0; transform: translateY(4px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+  .step.shown { opacity: 1; transform: none; }
+  .rail { position: relative; display: flex; justify-content: center; }
+  .rail::after { content: ''; position: absolute; top: 18px; bottom: -2px; width: 1px; background: var(--line); }
+  .step:last-child .rail::after { display: none; }
+  .node {
+    position: relative; z-index: 1; margin-top: 6px;
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--paper); box-shadow: 0 0 0 1.5px var(--faint);
+    transition: background 0.3s, box-shadow 0.3s;
+  }
+  .step.active .node { box-shadow: 0 0 0 1.5px var(--amber), 0 0 0 5px color-mix(in srgb, var(--amber) 20%, transparent); animation: pulse 1s ease-in-out infinite; }
+  .step.settled .node { background: var(--green); box-shadow: 0 0 0 1.5px var(--green); }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 1.5px var(--amber), 0 0 0 8px transparent; } }
+
+  .content { padding-bottom: 12px; min-width: 0; }
+  .head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; font-size: 13.5px; }
+  .tool { font: 11.5px var(--mono); padding: 1px 6px; border-radius: 5px; background: color-mix(in srgb, var(--ink) 7%, transparent); }
+  .tag { font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+  .title { font-weight: 500; }
+  .meta { font-size: 12px; color: var(--faint); }
+  .body { margin: 3px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--muted); }
+  .k-draft .body {
+    margin-top: 6px; padding: 10px 12px; border-radius: 8px;
+    background: var(--paper); box-shadow: 0 0 0 1px var(--line);
+    color: var(--ink); font-family: var(--serif); font-size: 15.5px; line-height: 1.5; min-height: 3.2em;
+  }
+  .ok, .checks { margin: 3px 0 0; font-size: 12.5px; color: var(--green); }
+  .checks { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .k-done .title { color: var(--green); }
+  figcaption { padding: 10px 18px 14px; font-size: 12.5px; color: var(--faint); border-top: 1px solid var(--line); }
+
+  @media (max-width: 520px) {
+    .steps { padding: 14px 12px 4px; min-height: 0; }
+    .chrome-title { display: none; }
+  }
+</style>
