@@ -16,8 +16,7 @@ const steps = [
 ---
 <figure class="trace" aria-label="Illustration: Compozor handling a client email, step by step">
   <div class="chrome">
-    <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-    <span class="chrome-title">compozor · run 4f2a</span>
+    <span class="chrome-title">One client email, start to finish</span>
     <button class="replay" type="button" aria-label="Replay">Replay</button>
   </div>
   <ol class="steps">
@@ -40,7 +39,7 @@ const steps = [
       </li>
     ))}
   </ol>
-  <figcaption>How Compozor handles a client email. Demo data; every step is a real part of the product.</figcaption>
+  <figcaption>Demo data. Every step is a real part of the product.</figcaption>
 </figure>
 
 <script>
@@ -89,14 +88,10 @@ const steps = [
     --grid: #f1efea;
     --green: #2f6f4f;
     --amber: #b7791f;
-    margin: 40px 0 0;
-    border-radius: 14px;
-    background:
-      linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 28px 28px,
-      linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 28px 28px,
-      var(--paper);
-    background-blend-mode: normal;
-    box-shadow: 0 0 0 1px var(--rule), 0 1px 2px rgb(0 0 0 / 0.04), 0 24px 48px -24px rgb(19 32 31 / 0.25);
+    margin: 22px 0 0;
+    border-radius: 12px;
+    background: var(--paper);
+    box-shadow: 0 0 0 1px var(--rule);
     overflow: hidden;
     color: var(--ink);
   }
@@ -105,20 +100,17 @@ const steps = [
   }
   .chrome {
     display: flex; align-items: center; gap: 6px;
-    padding: 10px 14px;
-    background: color-mix(in srgb, var(--paper) 80%, transparent);
+    padding: 11px 18px;
     border-bottom: 1px solid var(--line);
-    backdrop-filter: blur(6px);
   }
-  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
-  .chrome-title { margin-left: 8px; font: 12px var(--mono); color: var(--muted); }
+  .chrome-title { font: 500 13px var(--sans); color: var(--ink); }
   .replay {
     margin-left: auto; font: 500 12px var(--sans); color: var(--muted);
     background: none; border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; cursor: pointer;
   }
   .replay:hover { color: var(--ink); }
 
-  .steps { list-style: none; margin: 0; padding: 18px 18px 6px; min-height: 452px; }
+  .steps { list-style: none; margin: 0; padding: 16px 18px 4px; min-height: 550px; box-sizing: border-box; }
   .step {
     display: grid; grid-template-columns: 18px 1fr; column-gap: 12px;
     opacity: 0; transform: translateY(4px);
@@ -138,7 +130,7 @@ const steps = [
   .step.settled .node { background: var(--green); box-shadow: 0 0 0 1.5px var(--green); }
   @keyframes pulse { 50% { box-shadow: 0 0 0 1.5px var(--amber), 0 0 0 8px transparent; } }
 
-  .content { padding-bottom: 12px; min-width: 0; }
+  .content { padding-bottom: 9px; min-width: 0; }
   .head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; font-size: 13.5px; }
   .tool { font: 11.5px var(--mono); padding: 1px 6px; border-radius: 5px; background: color-mix(in srgb, var(--ink) 7%, transparent); }
   .tag { font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
@@ -157,6 +149,5 @@ const steps = [
 
   @media (max-width: 520px) {
     .steps { padding: 14px 12px 4px; min-height: 0; }
-    .chrome-title { display: none; }
   }
 </style>

@@ -18,6 +18,7 @@ const projects = [
     detail:
       'It works the firm’s inbox, collects documents from clients, runs the firm’s own workflows and checks its own work before a person sees it. Underneath: a durable agent runtime, extraction where every field has to quote its source, an independent verifier model, and evals scored by what staff actually change.',
     stack: ['Python', 'FastAPI', 'Postgres', 'Next.js'],
+    trace: true,
   },
   {
     name: 'Mirch',
@@ -69,7 +70,6 @@ const education = [
         Before that, <span class="em">Casca</span> (YC S23), on site with a bank shipping AI-generated compliance reports.
         On my own I’ve shipped two products end to end: <a class="inline-link" href="#building">Compozor</a>, in use at two firms, and <a class="inline-link" href="/work/mirch">Mirch</a>, on the App Store.
       </p>
-      <div class="rise rise-4"><AgentTrace /></div>
     </section>
 
     <section class="block rise rise-4" id="building">
@@ -86,6 +86,7 @@ const education = [
             </a>
             <p class="project-line">{p.line}</p>
             <p class="project-detail">{p.detail}</p>
+            {p.trace && <AgentTrace />}
             <div class="foot">
               <ul class="stack">{p.stack.map((s) => <li>{s}</li>)}</ul>
               <a href={p.story} class="story">How it works →</a>
@@ -211,6 +212,7 @@ const education = [
   .project-line { margin: 0; font-size: 16px; }
   .project-detail { margin: 8px 0 0; font-size: 15px; line-height: 1.65; color: var(--muted); text-wrap: pretty; }
   .foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 14px; flex-wrap: wrap; }
+  .trace + .foot { margin-top: 20px; }
   .story { font-size: 14px; font-weight: 500; color: var(--text); transition: color 0.15s ease; }
   .story:hover { color: var(--accent); }
   .stack { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
