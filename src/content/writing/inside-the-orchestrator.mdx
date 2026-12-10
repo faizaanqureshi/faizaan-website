@@ -5,7 +5,11 @@ date: 2026-12-10
 draft: true
 ---
 
+import Flow from '../../components/Flow.astro';
+
 ## Where it started
+
+{/* VOICE: second half of this section (from "That was it") and the table are Claude's wording. */}
 
 The first version of the workflow agent shipped on September 18. It was very simple, more or less one monolithic agent. A firm wrote instructions in plain language, and once a client had sent everything, the agent ran them: one small model (gpt-5-mini), a sandbox to run code in, and four tools. It could list the client's documents, read one, finish, or flag the work for a person. There was a hard cap of 12 rounds, because a model can't be trusted to wrap up on its own.
 
@@ -23,12 +27,12 @@ So every one of those problems became a piece of what the orchestrator is now:
 
 | The first version | The orchestrator now |
 |---|---|
-| **Little context.** Ran on whatever it was given at the start. | Each run starts from a snapshot of the client, the firm’s knowledge and its work samples, with 18 tools to read, search, extract, transform, and build or edit Office files and reports. |
-| **No plan.** One shot, one output. | The firm’s instructions compile into a plan listing what the finished work must include. The agent can’t finish without citing evidence for every item. |
-| **No sources.** Numbers with nothing behind them. | Every extracted value quotes where it came from, and code checks that the quote is really in the document. |
-| **Nothing checked it.** Work moved on unreviewed. | Free checks in code run first (files, numbers, formulas, every rendered page). Only clean work goes to a second, independent model for review. |
-| **Retries from zero.** One wrong page meant redoing the whole job. | The reviewer returns every defect at once and the agent fixes just those, up to three times. Extraction is saved per document, so a retry never pays to read the same file twice. |
-| **No stopping rule.** Only a cap of 12 rounds. | Each attempt has a budget of 15 minutes, 100 model calls and 600k tokens, and stops with a plain reason, never silently. |
+| **Little context.** | A snapshot of the client, the firm’s knowledge and its work samples, plus 18 tools to read, search, extract, and build or edit Office files and reports. |
+| **No plan.** | A plan of what the finished work must include, with proof required for every item. |
+| **No sources.** | Every value carries the text and page it came from, checked by code. |
+| **Nothing checked it.** | Free checks in code, then a separate reviewer model. |
+| **Retries from zero.** | Targeted fixes, and saved work that’s never paid for twice. |
+| **No stopping rule.** | A budget per attempt, and a plain reason whenever it stops. |
 
 > A person never gets unchecked work.
 
@@ -39,7 +43,7 @@ So every one of those problems became a piece of what the orchestrator is now:
 
 Most of that was built in the week after the first version shipped. Running it on real documents made the gaps obvious fast.
 
-Today, on our workflow test suite, 10 of the 12 end-to-end jobs pass every check, with an average quality score of 8.8 out of 10.
+The rest of this post goes through how each of those pieces works.
 
 ## One engine, not one per industry
 
@@ -47,13 +51,17 @@ I didn’t want to hand-build workflows for each industry. As foundation models 
 
 What I wanted was to bring the forward-deployed model directly to small businesses. A platform where any small business can get its billable hours done with AI, and where making those flows is easy.
 
-Hand-building flows could work, but it’s much harder to spread across industries. You have to find the clients first and then rely on them to help you build each workflow. With a general engine, you can make the workflows first, show them in demos, tailor them to each firm, and sort out the details later. That lets us move across immigration, tax, government and other industries quickly, and iterate fast.
+Hand-building flows could work, but it’s much harder to spread across industries. You have to find the clients first and then rely on them to help you build each workflow. With a general engine, you can make the workflows first, show them in demos, tailor them to each firm, and sort out the details later. That lets us move across accounting, immigration and other industries quickly, and iterate fast.
 
-In Compozor, that’s literal. A firm describes what it wants in plain language, and a builder turns that into instructions the agent can run. The engine itself has no idea what industry it’s in: the first line of its code says “domain-independent workflow execution”. Shared prompts carry no industry rules. Anything specific to a field, like how finance numbers are checked, lives in a tool the agent can choose to use.
+{/* VOICE: Claude's wording. Re-dictate or roughen this in your own words. */}
 
-The proof is the test suite. The same engine, with no per-industry code, runs expenses, immigration files, letters and document reviews end to end, and passes 10 of the 12 cases.
+In Compozor, that’s literal. A firm describes what it wants in plain language, and a builder turns that into instructions the agent can run. The engine has no idea what industry it’s in. The first line of its code says “domain-independent workflow execution”, and anything specific to a field, like how finance numbers are checked, lives in a tool the agent can choose to use.
 
-I think that’s where the industry is heading in 2026. A lot of forward-deployed firms are building their own platforms to serve customers who each have their own needs. Building one platform that handles all of it, in a general way, is becoming more obvious and more doable.
+The proof is the test suite. The same engine, with no per-industry code, runs expenses, immigration files, letters and document reviews end to end. On our workflow test suite, 10 of the 12 jobs pass every check, with an average quality score of 8.8 out of 10.
+
+I think that’s where the industry is heading in 2026.
+
+A lot of forward-deployed firms are building their own platforms to serve customers who each have their own needs. Building one platform that handles all of it, in a general way, is becoming more obvious and more doable.
 
 It reminds me of the early web. At first, businesses hired people to build their websites. Then website builders came along, and restaurants and small businesses could reliably build their own sites without a custom job.
 
@@ -66,7 +74,7 @@ AI is going the same way. Before, it was foundation models and chatbots, and it 
 
 Making that easy to configure is one of the biggest challenges, and one of the most rewarding.
 
-Going horizontal is a risk for a startup, and it’s a marketing challenge. But more than ever, we can build meta systems where agents take on any task, whatever the industry. The models already have the general knowledge. If we embed the firm’s institutional knowledge and its clients’ knowledge into these flows, the result goes well beyond what the models can do on their own.
+Going horizontal is a risk for a startup, and it’s a marketing challenge. But more than ever, we can build systems where agents take on any task, whatever the industry. The models already have the general knowledge. If we embed the firm’s institutional knowledge and its clients’ knowledge into these flows, the result goes well beyond what the models can do on their own.
 
 ## The step that matters most
 
@@ -76,35 +84,21 @@ The one thing you don’t want is agents producing sloppy, one-shot output. It�
 
 Here’s how that step works.
 
+<Flow steps={[
+  { name: 'Plan', note: 'The firm’s instructions become a list of what the finished work must include.' },
+  { name: 'Work', note: 'Up to 24 rounds of tools and code in a sandbox.' },
+  { name: 'Code checks', note: 'Files, numbers, formulas and every rendered page. Free.', gate: true },
+  { name: 'Reviewer', note: 'A separate model checks the work against the plan and its sources.', gate: true },
+  { name: 'Finish or flag', note: 'Proof for every item, or a plain reason handed to a person.' },
+]} />
+
+{/* VOICE: Claude's wording. Re-dictate or roughen this in your own words. */}
+
 **Free checks first, then a second model.** Code checks the cheap things before any model is involved: the files exist, the numbers and formulas hold, and every page renders. Only work that passes goes to a separate reviewer model. That keeps review cheap, because the reviewer’s time is never spent on a broken file.
 
-**Every defect at once.** The checks return every problem they find in one report, so the agent fixes them all in a single pass instead of one per round. It gets up to three passes.
-
-**Formatting can’t eat a real retry.** Rejections from the code checks are counted separately, up to four, so a clipped table doesn’t use up one of the three revisions the reviewer grants.
+**Every defect at once.** The checks return every problem in one report, so the agent fixes them all in a single pass, up to three times. Code-check rejections have their own limit, so a clipped table can’t use up a real revision.
 
 **Sources are checked, not trusted.** Every value the agent extracts carries the exact text it came from and the page it’s on. On text pages, code checks that the text is really there. If the agent normalizes a date or fills in a default, the value is rejected and it has to copy the original.
-
-## Safe to run twice
-
-A run can take a few minutes, and if we deploy or a server crashes in the middle of it, the worker running that job just dies. The one thing you don’t want is for that to turn into duplicate files, a job that runs twice, or paying for the same work again. So a big part of the orchestrator is making sure it’s idempotent: you can run the same job again and nothing changes except the work actually getting finished.
-
-**Leases.** A worker claims a job with a three-minute lease and renews it while it works. If the worker dies, the lease runs out and another worker picks the job up from its last checkpoint.
-
-**Fenced writes.** Every write carries the lease’s token. If the old worker comes back to life, its writes are refused, so two workers can never overwrite each other.
-
-**Checkpoints keyed by content.** Extraction results are saved per document, keyed by a hash of the file’s contents and the schema. On a resume, unchanged documents are replayed from the checkpoint instead of being read and paid for again. If a client replaces a file, the hash changes and that one document is read fresh.
-
-**Budgets that survive a crash.** The time, call and token counters are saved with the run and restored on resume, so a restart can’t reset its own limits.
-
-A lot of this came from real bugs. On day one, the first version was saving duplicate output files whenever a run retried, and a few days later we had automatic workflows starting twice for the same client. Every fix kind of pushed us toward one rule, which is that doing it again should never change anything. I think that matters a lot when you’re asking a firm to trust an agent with their client work.
-
-## Knowing when to stop
-
-It’s important to have budgets per attempt, because with AI systems there’s always a risk of malformed runs, and of outputs that can’t be verified and make it through the guards anyway. Instead of having the agent spin indefinitely and burn usage, it’s important to cut the task off where it makes sense.
-
-Each attempt gets 15 minutes, 100 model calls and 600k tokens, whichever runs out first. Most runs finish in 4 to 6 minutes, so 15 gives a hard job plenty of room without letting a stuck one run forever. There are smaller tripwires too: if the agent goes three responses without actually doing anything, or hits the same failure three times in a row, it stops. On its last round it’s told plainly to submit or flag what’s left for a person.
-
-When it does stop, it says why in plain language and keeps the work it already saved, so a person can pick it up or run it again without starting from zero.
 
 ## No proof, no finish
 
@@ -114,14 +108,40 @@ To stop that in its tracks, we built strict guardrails. The agent can’t finish
 
 So the model errs on the side of caution. It would rather hand over work that’s incomplete than work that’s complete but obviously wrong, because wrong work is what destroys customer trust.
 
-And when you want to build meta systems where firms run these flows automatically, with fewer people in the loop, every misquote costs a lot more in trust than every incomplete piece of work.
+And when you want to build systems where firms run these flows automatically, with fewer people in the loop, every misquote costs a lot more in trust than every incomplete piece of work.
+
+## Knowing when to stop
+
+It’s important to have budgets per attempt, because with AI systems there’s always a risk of malformed runs, and of outputs that can’t be verified and make it through the guards anyway. Instead of having the agent spin indefinitely and burn usage, it’s important to cut the task off where it makes sense.
+
+Each attempt gets 15 minutes, 100 model calls and 600k tokens, whichever runs out first. Most runs finish in 4 to 6 minutes, so 15 gives a hard job plenty of room without letting a stuck one run forever. There are smaller tripwires too: if the agent goes three responses without actually doing anything, or hits the same failure three times in a row, it stops. On its last round it’s told plainly to submit or flag what’s left for a person.
+
+When it does stop, it says why in plain language and keeps the work it already saved, so a person can pick it up or run it again without starting from zero.
+
+## Safe to run twice
+
+{/* VOICE: Claude's wording. Re-dictate or roughen this in your own words. */}
+
+A run can take a few minutes, and if we deploy or a server crashes in the middle of it, the worker running that job just dies. The last thing you want is for that to turn into duplicate files, a job that runs twice, or paying for the same work again. So a big part of the orchestrator is making sure it’s idempotent: you can run the same job again and nothing changes except the work actually getting finished.
+
+**Leases.** A worker claims a job with a three-minute lease and renews it while it works. If the worker dies, the lease runs out and another worker picks the job up from its last checkpoint.
+
+**Fenced writes.** Every write carries the lease’s token. If the old worker comes back to life, its writes are refused, so two workers can never overwrite each other.
+
+**Checkpoints keyed by content.** Extraction results are saved per document, keyed by a hash of the file’s contents and the schema. On a resume, unchanged documents are replayed from the checkpoint instead of being read and paid for again. If a client replaces a file, the hash changes and that one document is read fresh.
+
+**Budgets that survive a crash.** The run’s usage counters are saved with it, so a restart can’t reset its own limits.
+
+A lot of this came from real bugs. On day one, the first version was saving duplicate output files whenever a run retried, and a few days later we had automatic workflows starting twice for the same client. Every fix kind of pushed us toward one rule, which is that doing it again should never change anything.
 
 ## What’s next
 
 As we iterate, we’re figuring out which parts of the system work and which tools it needs to take on more complex work. Recently we added e-signing, the ability to send finished work straight to clients, and recurring services and scheduling.
 
+{/* VOICE: Claude's wording. Re-dictate or roughen this in your own words. */}
+
 The next big piece is learning from the people who use it. Every time someone at a firm approves the agent’s work, edits it or sends it back, they’re essentially telling us what the right answer was. We’re turning those corrections into test cases, so every fix a person makes gets replayed against the agent before the next change ships. The system kind of grades itself on the firm’s own work, not on a benchmark. More on that in the next post.
 
-Today a run takes 4 to 6 minutes, and 10 of our 12 test jobs pass every check. The goal is 12 of 12, on real client work.
+Today 10 of our 12 test jobs pass every check. The goal is 12 of 12, on real client work.
 
 The more a firm can trust the agent, the less a person has to check, and everything in the orchestrator exists to earn that trust.
