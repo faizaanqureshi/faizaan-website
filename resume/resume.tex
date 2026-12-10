@@ -28,7 +28,7 @@
 
 \role{Distyl AI}{AI Engineer}{Aug 2026 -- Present}{New York, NY}
 \begin{itemize}
-\item Forward-deployed on a large US health insurer's prior-authorization AI, which processes \textbf{5--10k cases a night}; own features end to end, from client contract to on-call, across backend, frontend and infrastructure.
+\item Forward-deployed on a large US health insurer's prior-authorization AI, which processes \textbf{5--10k cases a night}; own features end to end, from client contract to on-call. Flew to Atlanta to work on site with the client: demos and release testing with their engineers.
 \item Inherited a stalled model-performance dashboard and shipped it in \textbf{18 days}: replaced a planned 9-stage pipeline with 3 insert-only, self-healing workers, an LLM mismatch-analysis pipeline and PHI tokenized at rest behind a fail-closed access gate (\textbf{12 PRs, 202 tests}).
 \item Took it live in production, where clinicians use it to review model decisions: traced missing clinician data across \textbf{202,899} result lines to a parent/child execution join, and fixed a quadratic query plan that killed the nightly run at 1 hour (\textbf{15 min $\rightarrow$ 8 s} query, full pipeline \textbf{$\sim$14 min}).
 \item Evaluated before changing model behaviour: an eval of the mismatch analyzer on 141 cases exposed \textbf{$\sim$22\% label noise} in legacy ground truth; a decision-logic fix was gated on replaying \textbf{344 production outputs} with zero unintended changes.
@@ -40,7 +40,7 @@
 \begin{itemize}
 \item Owned the compliance reporting platform for 5--10 large SBA banks (TypeScript, tRPC, Prisma, Postgres, Next.js); cut report creation from hand-coded builds to \textbf{$\sim$10 minutes} with a metadata-driven report builder over customer-defined schemas.
 \item Built an AI layer that generates complete reports (measures, joins, tables, charts) from natural language, images and existing report files.
-\item Worked forward-deployed with the design-partner bank, iterating on site with bankers; built an offline geospatial pipeline (Census TIGER $\rightarrow$ LMI $\rightarrow$ MBTiles $\rightarrow$ S3/Mapbox) for sub-second compliance maps.
+\item Worked forward-deployed with the design-partner bank, iterating on site with bankers in Wilmington, NC; built an offline geospatial pipeline (Census TIGER $\rightarrow$ LMI $\rightarrow$ MBTiles $\rightarrow$ S3/Mapbox) for sub-second compliance maps.
 \end{itemize}
 
 \role{Interac Corp.}{Back-End Software Developer Intern}{Jan 2024 -- Apr 2024}{Toronto, ON}
