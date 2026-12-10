@@ -118,6 +118,10 @@ And when you want to build meta systems where firms run these flows automaticall
 
 ## What’s next
 
-As we iterate, we’re figuring out which parts of the system work and which tools it needs to take on more complex work. Recently we added e-signing and the ability to send finished work straight to clients, along with recurring services and scheduling.
+As we iterate, we’re figuring out which parts of the system work and which tools it needs to take on more complex work. Recently we added e-signing, the ability to send finished work straight to clients, and recurring services and scheduling.
 
-My goal is to keep researching and implementing new techniques that push foundation models further, so the work that comes out is even more finished and polished.
+The next big piece is learning from the people who use it. Every time someone at a firm approves the agent’s work, edits it or sends it back, they’re essentially telling us what the right answer was. We’re turning those corrections into test cases, so every fix a person makes gets replayed against the agent before the next change ships. The system kind of grades itself on the firm’s own work, not on a benchmark. More on that in the next post.
+
+Today a run takes 4 to 6 minutes, and 10 of our 12 test jobs pass every check. The goal is 12 of 12, on real client work.
+
+The more a firm can trust the agent, the less a person has to check, and everything in the orchestrator exists to earn that trust.
