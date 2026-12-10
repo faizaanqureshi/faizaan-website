@@ -49,6 +49,10 @@ What I wanted was to bring the forward-deployed model directly to small business
 
 Hand-building flows could work, but it’s much harder to spread across industries. You have to find the clients first and then rely on them to help you build each workflow. With a general engine, you can make the workflows first, show them in demos, tailor them to each firm, and sort out the details later. That lets us move across immigration, tax, government and other industries quickly, and iterate fast.
 
+In Compozor, that’s literal. A firm describes what it wants in plain language, and a builder turns that into instructions the agent can run. The engine itself has no idea what industry it’s in: the first line of its code says “domain-independent workflow execution”. Shared prompts carry no industry rules. Anything specific to a field, like how finance numbers are checked, lives in a tool the agent can choose to use.
+
+The proof is the test suite. The same engine, with no per-industry code, runs expenses, immigration files, letters and document reviews end to end, and passes 10 of the 12 cases.
+
 I think that’s where the industry is heading in 2026. A lot of forward-deployed firms are building their own platforms to serve customers who each have their own needs. Building one platform that handles all of it, in a general way, is becoming more obvious and more doable.
 
 It reminds me of the early web. At first, businesses hired people to build their websites. Then website builders came along, and restaurants and small businesses could reliably build their own sites without a custom job.
