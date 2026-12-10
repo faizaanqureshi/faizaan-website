@@ -10,6 +10,8 @@ const projects = [
     name: 'Compozor',
     href: 'https://compozor.com',
     host: 'compozor.com',
+    image: '/work/compozor.jpg',
+    alt: 'Compozor’s Today screen: deadlines, and the client work that needs a person',
     line: 'An AI employee for professional firms.',
     detail:
       'It works the firm’s inbox, collects documents from clients, runs the firm’s own workflows and checks its own work before a person sees it. Underneath: a durable agent runtime, extraction where every field has to quote its source, an independent verifier model, and evals scored by what staff actually change.',
@@ -19,6 +21,8 @@ const projects = [
     name: 'Mirch',
     href: 'https://mirch.app',
     host: 'mirch.app',
+    image: '/work/mirch.jpg',
+    alt: 'Mirch on iPhone: the feed, a menu ranked for your taste, and a dish rating',
     line: 'A food app that tells you what to order.',
     detail:
       'Rate dishes, not restaurants. Mirch learns your taste from every rating and ranks every menu for you. Live on the App Store; designed, built and run solo.',
@@ -60,6 +64,9 @@ const education = [
               <h3>{p.name}</h3>
               <a href={p.href} target="_blank" rel="noopener" class="host">{p.host} <span aria-hidden="true">↗</span></a>
             </header>
+            <a href={p.href} target="_blank" rel="noopener" class="shot" tabindex="-1">
+              <img src={p.image} alt={p.alt} width="1600" height="1000" loading="lazy" decoding="async" />
+            </a>
             <p class="project-line">{p.line}</p>
             <p class="project-detail">{p.detail}</p>
             <ul class="stack">{p.stack.map((s) => <li>{s}</li>)}</ul>
@@ -162,7 +169,7 @@ const education = [
     .block { grid-template-columns: 120px 1fr; gap: 0; }
   }
 
-  .projects { display: grid; gap: 36px; }
+  .projects { display: grid; gap: 52px; }
   .project header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
   .project h3 {
     margin: 0;
@@ -173,7 +180,16 @@ const education = [
   }
   .host { font-size: 13.5px; color: var(--faint); transition: color 0.15s ease; white-space: nowrap; }
   .host:hover { color: var(--text); }
-  .project-line { margin: 4px 0 0; font-size: 16px; }
+  .shot {
+    display: block;
+    margin: 14px 0 16px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--rule), 0 1px 2px rgb(0 0 0 / 0.04), 0 12px 32px -12px rgb(0 0 0 / 0.12);
+  }
+  .shot img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .shot:hover img { transform: scale(1.012); }
+  .project-line { margin: 0; font-size: 16px; }
   .project-detail { margin: 8px 0 0; font-size: 15px; line-height: 1.65; color: var(--muted); text-wrap: pretty; }
   .stack { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 14px 0 0; padding: 0; }
   .stack li {
