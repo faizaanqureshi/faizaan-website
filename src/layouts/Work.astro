@@ -1,0 +1,56 @@
+---
+import Base from './Base.astro';
+
+interface Props {
+  frontmatter: {
+    title: string;
+    line: string;
+    description: string;
+    href: string;
+    host: string;
+    image: string;
+    alt: string;
+    role: string;
+    stack: string;
+    status: string;
+  };
+}
+const { frontmatter: f } = Astro.props;
+---
+<Base title={f.title} description={f.description}>
+  <article class="wrap">
+    <header class="head">
+      <a href="/#building" class="back">← Building</a>
+      <h1>{f.title}</h1>
+      <p class="line">{f.line}</p>
+      <dl class="facts">
+        <div><dt class="label">Role</dt><dd>{f.role}</dd></div>
+        <div><dt class="label">Stack</dt><dd>{f.stack}</dd></div>
+        <div><dt class="label">Status</dt><dd>{f.status}</dd></div>
+        <div><dt class="label">Live</dt><dd><a class="inline-link" href={f.href} target="_blank" rel="noopener">{f.host} ↗</a></dd></div>
+      </dl>
+    </header>
+    <figure class="cover">
+      <img src={f.image} alt={f.alt} width="1600" height="1000" />
+    </figure>
+    <div class="prose">
+      <slot />
+    </div>
+  </article>
+</Base>
+
+<style>
+  .head { padding: 40px 0 32px; }
+  .back { font-size: 14px; color: var(--muted); }
+  .back:hover { color: var(--text); }
+  h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 7vw, 52px); letter-spacing: -0.025em; line-height: 1.05; margin: 22px 0 0; }
+  .line { margin: 12px 0 0; font-size: 20px; line-height: 1.5; color: var(--muted); font-family: var(--serif); }
+  .facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 24px; margin: 32px 0 0; padding: 20px 0 0; border-top: 1px solid var(--rule); }
+  @media (min-width: 640px) { .facts { grid-template-columns: 1fr 1.6fr 1fr 1fr; } }
+  .facts dt { margin: 0 0 4px; }
+  .facts dd { margin: 0; font-size: 14.5px; line-height: 1.5; }
+  .cover { margin: 8px -24px 48px; }
+  @media (min-width: 760px) { .cover { margin: 8px -80px 56px; } }
+  .cover img { border-radius: 14px; box-shadow: 0 0 0 1px var(--rule), 0 24px 48px -24px rgb(0 0 0 / 0.25); width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+  @media (max-width: 759px) { .cover img { border-radius: 0; } }
+</style>

@@ -9,6 +9,7 @@ const posts = (await getPosts()).slice(0, 5);
 const projects = [
   {
     name: 'Compozor',
+    story: '/work/compozor',
     href: 'https://compozor.com',
     host: 'compozor.com',
     image: '/work/compozor.jpg',
@@ -20,6 +21,7 @@ const projects = [
   },
   {
     name: 'Mirch',
+    story: '/work/mirch',
     href: 'https://mirch.app',
     host: 'mirch.app',
     image: '/work/mirch.jpg',
@@ -66,12 +68,15 @@ const education = [
               <h3>{p.name}</h3>
               <a href={p.href} target="_blank" rel="noopener" class="host">{p.host} <span aria-hidden="true">↗</span></a>
             </header>
-            <a href={p.href} target="_blank" rel="noopener" class="shot" tabindex="-1">
+            <a href={p.story} class="shot" tabindex="-1">
               <img src={p.image} alt={p.alt} width="1600" height="1000" loading="lazy" decoding="async" />
             </a>
             <p class="project-line">{p.line}</p>
             <p class="project-detail">{p.detail}</p>
-            <ul class="stack">{p.stack.map((s) => <li>{s}</li>)}</ul>
+            <div class="foot">
+              <ul class="stack">{p.stack.map((s) => <li>{s}</li>)}</ul>
+              <a href={p.story} class="story">How it works →</a>
+            </div>
           </article>
         ))}
       </div>
@@ -193,7 +198,10 @@ const education = [
   .shot:hover img { transform: scale(1.012); }
   .project-line { margin: 0; font-size: 16px; }
   .project-detail { margin: 8px 0 0; font-size: 15px; line-height: 1.65; color: var(--muted); text-wrap: pretty; }
-  .stack { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 14px 0 0; padding: 0; }
+  .foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 14px; flex-wrap: wrap; }
+  .story { font-size: 14px; font-weight: 500; color: var(--text); transition: color 0.15s ease; }
+  .story:hover { color: var(--accent); }
+  .stack { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
   .stack li {
     font-size: 12px;
     color: var(--muted);

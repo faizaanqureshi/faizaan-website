@@ -1,0 +1,49 @@
+---
+layout: ../../layouts/Work.astro
+title: Mirch
+line: A food app that tells you what to order, and an honest look at whether the recommender works.
+description: Designing, building and shipping a dish-level recommender app to iOS, Android and the web, solo.
+href: https://mirch.app
+host: mirch.app
+image: /work/mirch.jpg
+alt: Mirch on iPhone
+role: Solo builder
+stack: TypeScript, Next.js, Supabase, Capacitor
+status: App Store, invite-only
+---
+import Flow from '../../components/Flow.astro';
+
+Restaurant apps rate restaurants, but nobody orders a restaurant. Mirch is built around the dish. You rate what you ate out of ten, with a photo or a short clip, and Mirch learns your taste and ranks every menu for you, so you know what to order before you sit down.
+
+I designed, built and shipped it alone: one TypeScript codebase that runs on the web, on iOS and on Android.
+
+## How the recommender works
+
+A hybrid: what a dish is like, plus what people with your taste loved.
+
+<Flow steps={[
+  { name: 'Dish fingerprints', note: 'An embedding of each dish from its name, description, cuisine and what people write about it, centred against the average dish so what makes it distinctive stands out.' },
+  { name: 'Your taste', note: 'A weighted average of the dishes you rated, each judged against your own average. A tough rater’s 9 counts for more. Recent ratings count more.' },
+  { name: 'Match %', note: 'Cosine similarity between your taste and a dish, calibrated to a percentage, computed in SQL so a menu ranks in one query.' },
+  { name: 'Taste twins', note: 'People who rate like you. Dishes they rated above their own average rise for you.' },
+]} />
+
+It's recomputed every 15 minutes as ratings come in.
+
+## Evaluating it without fooling myself
+
+Before launch I built a simulator: 24 synthetic diners eating for 12 weeks in a synthetic city of about 300 dishes, with answer keys hidden from the engine. Some join late and two change taste halfway. Ideas only shipped if they moved the numbers. Two did (dish-level taste twins, and learning which details each person's scores follow), lifting late-weeks accuracy from 30% to 37%. Four didn't, and stayed out.
+
+Real data was humbler. On leave-one-out over real ratings, the engine put a diner's liked dish in a menu's top three 31% of the time against 14% for chance. But its personal part was not yet measurably better than a non-personal "average diner" taste. The reason was data shape: 95% of rated dishes had a single rating, so taste twins had little to work with. Ranking on mostly three-to-five-dish menus also looked flattering, because chance alone gets there most of the time.
+
+So the rule became: **no ranking change ships without before-and-after results on real menus, judged against both chance and the average-diner control.** Some tempting changes, like weighting ratings much more heavily than likes and opens, lost 7–11 NDCG points and never shipped.
+
+## Video that looks right everywhere
+
+People post short clips of their food, shot on phones that record in HDR. Played back through browsers and other phones, those clips came out washed out. Every clip is now standard colour (BT.709): on the web a WebGL shader tone-maps HDR during trimming, iOS exports natively in BT.709, and Android tone-maps through Media3.
+
+## Shipping it alone
+
+- One Next.js codebase, wrapped with Capacitor for iOS (on the App Store) and Android (in closed testing), with native pieces where the web isn't enough.
+- Supabase Postgres, with the ranking functions written in SQL.
+- Invite-only launch, seeded city by city, with growth loops (invites earned by rating) instead of nags.

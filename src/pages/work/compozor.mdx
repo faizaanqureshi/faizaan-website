@@ -1,0 +1,62 @@
+---
+layout: ../../layouts/Work.astro
+title: Compozor
+line: An AI employee for professional firms, and the engineering it takes to trust one.
+description: How Compozor works the inbox, runs a firm's own workflows and checks its own work before a person sees it.
+href: https://compozor.com
+host: compozor.com
+image: /work/compozor.jpg
+alt: Compozor's Today screen
+role: Founder
+stack: Python, FastAPI, Postgres, Next.js, OpenAI
+status: Live
+---
+import Flow from '../../components/Flow.astro';
+
+Small firms such as accountants, immigration consultants and bookkeepers spend a large part of their week on work that looks the same every time: chasing clients for documents, answering the same questions and turning piles of files into the deliverable the firm always produces. Compozor does that work. It reads the firm's inbox, collects what's missing through a client portal, runs each firm's own workflows and hands people finished work to approve.
+
+The hard part isn't getting a model to do any one of those things. It's making the output trustworthy enough that a professional will put their name on it.
+
+## How a piece of work moves
+
+<Flow steps={[
+  { name: 'Arrives', note: 'A client email, a portal upload or a scheduled period opening.' },
+  { name: 'Plans', note: 'The firm’s plain-language instructions compile into a task-specific plan and a list of deliverables.' },
+  { name: 'Works', note: 'An agent loop with tools: read and extract from documents, transform tables, run Python in a sandbox, draft replies, render reports.' },
+  { name: 'Checks itself', note: 'Deterministic preflight: evidence coverage, workbook recalculation, every rendered page, file integrity. Free, and it runs first.', gate: true },
+  { name: 'Gets reviewed', note: 'A separate model reviews the instructions, sources and actual artifacts. One independent review per submission.', gate: true },
+  { name: 'A person decides', note: 'Staff approve, edit or send back. Autonomy is set per activity by the firm, never assumed.', gate: true },
+]} />
+
+## The model has to prove it
+
+Every field the agent extracts must carry a quote and a reference to the exact page, sheet or line it came from, and Python checks that the quote is really there. A raw value is its own evidence. Dates, signs and other derived values are computed afterwards in code, never written by the model. Processing every unit of a document counts as coverage evidence, but the system never claims that coverage proves nothing was missed.
+
+## Free checks before paid ones
+
+A model reviewer is slow and costs money, so nothing reaches it that code can reject first. Preflight runs every gate at once (workbook formulas recalculated, spreadsheet errors, chart and table checks, every page of every rendered Office or PDF output) and returns all the defects together. Only clean submissions go to the reviewer. An identical failed submission reuses its stored failure instead of paying for another review.
+
+## Agents that survive a deploy
+
+Workflow runs are durable jobs with renewable leases and fenced checkpoint writes, so a worker that dies mid-run can't corrupt state when another one picks it up. Expensive extraction is checkpointed by document, content hash and schema, and replayed on recovery. Each attempt has hard budgets (15 minutes, 24 orchestration rounds, 100 model calls, 600k tokens), and the counters survive recovery, so a crash can't reset them. Fairness is built into the queue: a firm with no active job is served before a second run for a busy one.
+
+## Context that keeps its cache
+
+Long runs compact their history. The first message and every compaction snapshot start with the same serialized block (task context, plan, work samples, firm context), so the provider's prompt cache keeps hitting after compaction instead of resetting on every summary.
+
+## People stay in charge
+
+Firms choose how much Compozor does on its own for each activity: chasing, replying and preparing work. Staff edits become rules only after a person says yes. Outbound email passes a separate safety review covering unsupported claims, unpublished prices, professional advice and internal notes before it can leave.
+
+## Measuring it
+
+A hand-built suite of 86 real-email cases across nine categories checks hard rules in code and grades the rest with a model rubric, with recorded calls so reruns are free. Suites only measure what you thought would go wrong, though. So Compozor also grades itself on what staff actually do with its work: how much gets sent unchanged, how often its own checks caught a problem before anyone saw it, and whether its confidence is honest. That's the subject of [the first post](/writing).
+
+## By the numbers
+
+| | |
+|---|---|
+| Backend | ~82,000 lines of Python |
+| Automated tests | 2,500+ |
+| Eval cases | 86 real client emails, 9 categories |
+| File formats read | PDF, Office, spreadsheets, images, HTML, XML, JSON and more |

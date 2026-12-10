@@ -1,0 +1,21 @@
+---
+interface Props { steps: { name: string; note: string; gate?: boolean }[] }
+const { steps } = Astro.props;
+---
+<ol class="flow" aria-label="Pipeline">
+  {steps.map((s) => (
+    <li class:list={[{ gate: s.gate }]}>
+      <span class="name">{s.name}</span>
+      <span class="note">{s.note}</span>
+    </li>
+  ))}
+</ol>
+<style>
+  .flow { list-style: none; padding: 0 !important; margin: 2em 0; display: grid; gap: 0; counter-reset: step; }
+  .flow li { position: relative; display: grid; grid-template-columns: 170px 1fr; gap: 16px; padding: 12px 0 12px 22px; border-left: 1px solid var(--rule); margin: 0 !important; }
+  .flow li::before { content: ''; position: absolute; left: -5px; top: 19px; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); box-shadow: 0 0 0 1.5px var(--faint); }
+  .flow li.gate::before { background: var(--accent); box-shadow: 0 0 0 1.5px var(--accent); }
+  .name { font-weight: 500; font-size: 15.5px; }
+  .note { font-size: 15px; line-height: 1.6; color: var(--muted); }
+  @media (max-width: 560px) { .flow li { grid-template-columns: 1fr; gap: 2px; } }
+</style>
