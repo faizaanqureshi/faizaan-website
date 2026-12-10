@@ -9,21 +9,19 @@ import Flow from '../../components/Flow.astro';
 
 ## Where it started
 
-{/* VOICE: second half of this section (from "That was it") and the table are Claude's wording. */}
-
 The first version of the workflow agent shipped on September 18. It was very simple, more or less one monolithic agent. A firm wrote instructions in plain language, and once a client had sent everything, the agent ran them: one small model (gpt-5-mini), a sandbox to run code in, and four tools. It could list the client's documents, read one, finish, or flag the work for a person. There was a hard cap of 12 rounds, because a model can't be trusted to wrap up on its own.
 
-That was it. No plan, no checks, no memory of where it was if anything broke.
+That was pretty much it. There was no plan, no checks, and if anything broke it had no idea where it left off.
 
-The biggest issue was context. It ran on whatever little we gave it at the start. It couldn't use what we already knew about the client, the firm's own knowledge, or the firm's past work, so it couldn't produce something in the format the firm actually uses. It was one shot and an output, and that output could be missing information or simply be wrong.
+The biggest issue was context. It was essentially running off whatever little we gave it at the start. It couldn't use what we already knew about the client, the firm's own knowledge, or the firm's past work, so it couldn't really produce something in the format the firm actually uses. It was one shot and an output, and that output could be missing information or just be wrong.
 
-Nothing checked the work. No agent reviewed it before it moved on, and the only way a person got involved was if the agent gave up and flagged it. A clipped PDF or a half-finished workbook could come out looking done.
+Nothing was checking the work either. There was no agent in the loop reviewing it before it moved on, and the only way a person got involved was if the agent gave up and flagged it. So you could get a clipped PDF or a half-finished workbook that looked done.
 
-We also couldn't verify anything. The agent returned numbers without sources, so there was no way to check that what it produced matched the documents it came from.
+We also couldn't verify anything. The agent would return numbers but it wouldn't attach sources, so there was no way to check that what it produced actually matched the documents it came from.
 
-And every retry started from zero. If one page was wrong, the agent redid the whole job, re-read every document and paid for all of it again. You can't deliver work at a low cost that way.
+And every retry started from zero. If one page was wrong, the agent would redo the whole job, re-read every document and pay for all of it again. You can't deliver work for a low cost like that.
 
-So every one of those problems became a piece of what the orchestrator is now:
+So each of those problems kind of turned into a piece of what the orchestrator is now:
 
 | The first version | The orchestrator now |
 |---|---|
@@ -41,9 +39,7 @@ So every one of those problems became a piece of what the orchestrator is now:
   <figcaption>A finished run waiting for a person: the output, where the numbers came from, and the checks it passed. Demo data.</figcaption>
 </figure>
 
-Most of that was built in the week after the first version shipped. Running it on real documents made the gaps obvious fast.
-
-The rest of this post goes through how each of those pieces works.
+Most of that got built in the week after the first version shipped. Once we were running it on real documents, the gaps became obvious really fast. The rest of this post goes through how each of those pieces works.
 
 ## One engine, not one per industry
 
@@ -53,11 +49,9 @@ What I wanted was to bring the forward-deployed model directly to small business
 
 Hand-building flows could work, but it’s much harder to spread across industries. You have to find the clients first and then rely on them to help you build each workflow. With a general engine, you can make the workflows first, show them in demos, tailor them to each firm, and sort out the details later. That lets us move across accounting, immigration and other industries quickly, and iterate fast.
 
-{/* VOICE: Claude's wording. Re-dictate or roughen this in your own words. */}
+In Compozor, that’s pretty literal. A firm just describes what it wants in plain language, and a builder turns that into instructions the agent can run. The engine itself doesn’t actually know what industry it’s in. The first line of its code literally says “domain-independent workflow execution”, and anything specific to a field, like how finance numbers get checked, lives in a tool that the agent can choose to use.
 
-In Compozor, that’s literal. A firm describes what it wants in plain language, and a builder turns that into instructions the agent can run. The engine has no idea what industry it’s in. The first line of its code says “domain-independent workflow execution”, and anything specific to a field, like how finance numbers are checked, lives in a tool the agent can choose to use.
-
-The proof is the test suite. The same engine, with no per-industry code, runs expenses, immigration files, letters and document reviews end to end. On our workflow test suite, 10 of the 12 jobs pass every check, with an average quality score of 8.8 out of 10.
+And the proof for that is our test suite. The same engine, with no per-industry code, runs expenses, immigration files, letters and document reviews end to end. On our workflow test suite, 10 of the 12 jobs pass every check, with an average quality score of 8.8 out of 10.
 
 I think that’s where the industry is heading in 2026.
 
@@ -92,9 +86,7 @@ Here’s how that step works.
   { name: 'Finish or flag', note: 'Proof for every item, or a plain reason handed to a person.' },
 ]} />
 
-{/* VOICE: Claude's wording. Re-dictate or roughen this in your own words. */}
-
-**Free checks first, then a second model.** Code checks the cheap things before any model is involved: the files exist, the numbers and formulas hold, and every page renders. Only work that passes goes to a separate reviewer model. That keeps review cheap, because the reviewer’s time is never spent on a broken file.
+**Free checks first, then a second model.** Code checks the cheap stuff before any model gets involved: the files exist, the numbers and formulas hold, and every page renders. Only work that passes goes to a separate reviewer model, which keeps review cheap because you’re never paying a model to look at a broken file.
 
 **Every defect at once.** The checks return every problem in one report, so the agent fixes them all in a single pass, up to three times. Code-check rejections have their own limit, so a clipped table can’t use up a real revision.
 
@@ -120,8 +112,6 @@ When it does stop, it says why in plain language and keeps the work it already s
 
 ## Safe to run twice
 
-{/* VOICE: Claude's wording. Re-dictate or roughen this in your own words. */}
-
 A run can take a few minutes, and if we deploy or a server crashes in the middle of it, the worker running that job just dies. The last thing you want is for that to turn into duplicate files, a job that runs twice, or paying for the same work again. So a big part of the orchestrator is making sure it’s idempotent: you can run the same job again and nothing changes except the work actually getting finished.
 
 **Leases.** A worker claims a job with a three-minute lease and renews it while it works. If the worker dies, the lease runs out and another worker picks the job up from its last checkpoint.
@@ -138,10 +128,8 @@ A lot of this came from real bugs. On day one, the first version was saving dupl
 
 As we iterate, we’re figuring out which parts of the system work and which tools it needs to take on more complex work. Recently we added e-signing, the ability to send finished work straight to clients, and recurring services and scheduling.
 
-{/* VOICE: Claude's wording. Re-dictate or roughen this in your own words. */}
+I think the next big piece is learning from the people actually using it. Every time someone at a firm approves the agent’s work, edits it or sends it back, they’re essentially telling us what the right answer was. So we’re turning those corrections into test cases, where every fix a person makes gets replayed against the agent before the next change ships. That way the system is kind of grading itself on the firm’s own work instead of a benchmark. I’ll go more into that in the next post.
 
-The next big piece is learning from the people who use it. Every time someone at a firm approves the agent’s work, edits it or sends it back, they’re essentially telling us what the right answer was. We’re turning those corrections into test cases, so every fix a person makes gets replayed against the agent before the next change ships. The system kind of grades itself on the firm’s own work, not on a benchmark. More on that in the next post.
+Right now 10 of our 12 test jobs pass every check, and the goal is to get to 12 of 12 on real client work.
 
-Today 10 of our 12 test jobs pass every check. The goal is 12 of 12, on real client work.
-
-The more a firm can trust the agent, the less a person has to check, and everything in the orchestrator exists to earn that trust.
+At the end of the day, the more a firm can trust the agent, the less a person has to check, and that’s really what everything in the orchestrator is there to earn.
