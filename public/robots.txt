@@ -2,4 +2,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://faizaanqureshi.com/sitemap.xml
+Sitemap: https://www.faizaanqureshi.com/sitemap-index.xml

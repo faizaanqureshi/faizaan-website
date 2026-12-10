@@ -3,7 +3,7 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://faizaanqureshi.com',
+  site: 'https://www.faizaanqureshi.com',
   devToolbar: { enabled: false },
   integrations: [mdx(), sitemap()],
   markdown: {
