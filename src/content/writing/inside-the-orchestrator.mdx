@@ -83,3 +83,19 @@ Here’s how that step works.
 **Formatting can’t eat a real retry.** Rejections from the code checks are counted separately, up to four, so a clipped table doesn’t use up one of the three revisions the reviewer grants.
 
 **Sources are checked, not trusted.** Every value the agent extracts carries the exact text it came from and the page it’s on. On text pages, code checks that the text is really there. If the agent normalizes a date or fills in a default, the value is rejected and it has to copy the original.
+
+## Safe to run twice
+
+{/* DRAFT: framing sentences below are placeholders. Rewrite in your words. */}
+
+A run can take several minutes, and a deploy or a crash can kill the worker halfway through. The orchestrator is built so that running the same job again is always safe: idempotent. A retry, a resume or a second worker never doubles the work, the files or the cost.
+
+**Leases.** A worker claims a job with a three-minute lease and renews it while it works. If the worker dies, the lease runs out and another worker picks the job up from its last checkpoint.
+
+**Fenced writes.** Every write carries the lease’s token. If the old worker comes back to life, its writes are refused, so two workers can never overwrite each other.
+
+**Checkpoints keyed by content.** Extraction results are saved per document, keyed by a hash of the file’s contents and the schema. On a resume, unchanged documents are replayed from the checkpoint instead of being read and paid for again. If a client replaces a file, the hash changes and that one document is read fresh.
+
+**Budgets that survive a crash.** The time, call and token counters are saved with the run and restored on resume, so a restart can’t reset its own limits.
+
+These came from real bugs. The first version, on day one, saved duplicate output files when a run retried. A few days later, automatic workflows could start twice for the same client. Each fix moved the system closer to one rule: doing it again changes nothing.
