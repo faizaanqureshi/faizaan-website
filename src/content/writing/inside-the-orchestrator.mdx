@@ -1,0 +1,33 @@
+---
+title: "Inside the orchestrator"
+description: "How Compozor's workflow agent went from one model with four tools to a system that plans, checks its own work and survives a crash."
+date: 2026-12-10
+draft: true
+---
+
+## Where it started
+
+The first version of the workflow agent shipped on September 18. It was very simple, more or less one monolithic agent. A firm wrote instructions in plain language, and once a client had sent everything, the agent ran them: one small model (gpt-5-mini), a sandbox to run code in, and four tools. It could list the client's documents, read one, finish, or flag the work for a person. There was a hard cap of 12 rounds, because a model can't be trusted to wrap up on its own.
+
+That was it. No plan, no checks, no memory of where it was if anything broke.
+
+The biggest issue was context. It ran on whatever little we gave it at the start. It couldn't use what we already knew about the client, the firm's own knowledge, or the firm's past work, so it couldn't produce something in the format the firm actually uses. It was one shot and an output, and that output could be missing information or simply be wrong.
+
+Nothing checked the work. No agent reviewed it before it moved on, and the only way a person got involved was if the agent gave up and flagged it. A clipped PDF or a half-finished workbook could come out looking done.
+
+We also couldn't verify anything. The agent returned numbers without sources, so there was no way to check that what it produced matched the documents it came from.
+
+And every retry started from zero. If one page was wrong, the agent redid the whole job, re-read every document and paid for all of it again. You can't deliver work at a low cost that way.
+
+So every one of those problems became a piece of what the orchestrator is now:
+
+- **Little context:** each run starts from a snapshot of the client, the firm's knowledge and its work samples, and the agent has 18 tools to read, search, extract, transform, and build or edit Office files and reports, instead of four.
+- **No plan:** the firm's instructions compile into a plan with a list of what the finished work must include. The agent can't finish without citing evidence for every item on it.
+- **No sources:** every value it extracts has to quote where it came from, and code checks that the quote is really in the document.
+- **Nothing checked it:** free checks in code run first (files, numbers, formulas, every rendered page), and only clean work goes to a second, independent model for review. A person never gets unchecked work.
+- **Retries from zero:** the reviewer returns every defect at once, and the agent fixes just those, up to three times. Extraction is saved per document, so a retry doesn't pay to read the same file twice.
+- **No stopping rule:** each attempt has a budget of 15 minutes, 100 model calls and 600k tokens, and it stops with a plain reason, not silently, when it's stuck.
+
+Most of that was built in the week after the first version shipped. Running it on real documents made the gaps obvious fast.
+
+Today, on our workflow test suite, 10 of the 12 end-to-end jobs pass every check, with an average quality score of 8.8 out of 10.
