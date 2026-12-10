@@ -1,0 +1,212 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { getPosts } from '../lib/posts';
+
+const posts = (await getPosts()).slice(0, 5);
+
+const projects = [
+  {
+    name: 'Compozor',
+    href: 'https://compozor.com',
+    host: 'compozor.com',
+    line: 'An AI employee for professional firms.',
+    detail:
+      'It works the firm’s inbox, collects documents from clients, runs the firm’s own workflows and checks its own work before a person sees it. Underneath: a durable agent runtime, extraction where every field has to quote its source, an independent verifier model, and evals scored by what staff actually change.',
+    stack: ['Python', 'FastAPI', 'Postgres', 'Next.js'],
+  },
+  {
+    name: 'Mirch',
+    href: 'https://mirch.app',
+    host: 'mirch.app',
+    line: 'A food app that tells you what to order.',
+    detail:
+      'Rate dishes, not restaurants. Mirch learns your taste from every rating and ranks every menu for you. Live on the App Store; designed, built and run solo.',
+    stack: ['TypeScript', 'Next.js', 'Supabase', 'iOS & Android'],
+  },
+];
+
+const experience = [
+  { company: 'Distyl', logo: '/distyl.jpeg', role: 'AI Engineer', years: '2026 —' },
+  { company: 'Casca', note: 'YC S23', logo: '/casca.jpeg', role: 'Software Engineer', years: '2025' },
+  { company: 'OMERS', logo: '/omers.png', role: 'Full-Stack Engineer Intern', years: '2024' },
+  { company: 'Interac', logo: '/interac.png', role: 'Back-End Developer Intern', years: '2024' },
+  { company: 'OMERS', logo: '/omers.png', role: 'Back-End Engineer Intern', years: '2023' },
+];
+
+const education = [
+  { school: 'University of Waterloo', logo: '/waterloo.png', degree: 'BCS, Artificial Intelligence', years: '2026' },
+  { school: 'Wilfrid Laurier University', logo: '/laurier.png', degree: 'BBA, President’s Gold Scholarship', years: '2026' },
+];
+---
+<Base wide>
+  <div class="wrap">
+    <section class="intro">
+      <img src="/profile.jpg" alt="Faizaan Qureshi" class="portrait rise" width="64" height="64" />
+      <h1 class="rise rise-2">I build AI agents that do real work, and write about what it takes to make them reliable.</h1>
+      <p class="lede rise rise-3">
+        AI Engineer at <span class="em">Distyl</span> in New York, taking LLM systems from prototype to production for a large healthcare client. Before that I was at{' '}
+        <span class="em">Casca</span> (YC S23), working on site with a bank to ship AI-generated compliance reports.
+        On my own I’ve built two products end to end: <a class="inline-link" href="#building">Compozor and Mirch</a>.
+      </p>
+    </section>
+
+    <section class="block rise rise-4" id="building">
+      <h2 class="label">Building</h2>
+      <div class="projects">
+        {projects.map((p) => (
+          <article class="project">
+            <header>
+              <h3>{p.name}</h3>
+              <a href={p.href} target="_blank" rel="noopener" class="host">{p.host} <span aria-hidden="true">↗</span></a>
+            </header>
+            <p class="project-line">{p.line}</p>
+            <p class="project-detail">{p.detail}</p>
+            <ul class="stack">{p.stack.map((s) => <li>{s}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="block rise rise-5">
+      <h2 class="label">Writing</h2>
+      <div>
+        {posts.length > 0 ? (
+          <>
+            <PostList posts={posts} />
+            <a href="/writing" class="all">All writing →</a>
+          </>
+        ) : (
+          <p class="muted soon">First notes on evaluating agents in production are on the way.</p>
+        )}
+      </div>
+    </section>
+
+    <section class="block">
+      <h2 class="label">Experience</h2>
+      <ul class="rows">
+        {experience.map((e) => (
+          <li>
+            <img src={e.logo} alt="" width="22" height="22" />
+            <span class="row-main">{e.company}{e.note && <span class="note">{e.note}</span>}</span>
+            <span class="row-sub">{e.role}</span>
+            <span class="row-years">{e.years}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="block">
+      <h2 class="label">Education</h2>
+      <ul class="rows">
+        {education.map((e) => (
+          <li>
+            <img src={e.logo} alt="" width="22" height="22" />
+            <span class="row-main">{e.school}</span>
+            <span class="row-sub">{e.degree}</span>
+            <span class="row-years">{e.years}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="aside muted">A double degree in computer science and business, finished together in 2026.</p>
+    </section>
+
+    <section class="block">
+      <h2 class="label">Elsewhere</h2>
+      <p class="aside muted flush">
+        Toronto-raised, now in New York. Good food, the gym, and long drives with no plan.
+        Always up for a conversation: <a class="inline-link" href="mailto:qfaizaan@gmail.com">qfaizaan@gmail.com</a>.
+      </p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .intro { padding: 56px 0 24px; }
+  .portrait {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 32px;
+    box-shadow: 0 0 0 1px var(--rule);
+  }
+  h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(30px, 5.2vw, 40px);
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .lede {
+    margin: 24px 0 0;
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--muted);
+    text-wrap: pretty;
+  }
+  .em { color: var(--text); }
+
+  .block {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding-top: 56px;
+  }
+  .block > .label { margin: 0; padding-top: 3px; }
+  @media (min-width: 760px) {
+    .aside:not(.flush) { grid-column: 2; }
+    .intro { padding-left: 120px; }
+    .block { grid-template-columns: 120px 1fr; gap: 0; }
+  }
+
+  .projects { display: grid; gap: 36px; }
+  .project header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .project h3 {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+  }
+  .host { font-size: 13.5px; color: var(--faint); transition: color 0.15s ease; white-space: nowrap; }
+  .host:hover { color: var(--text); }
+  .project-line { margin: 4px 0 0; font-size: 16px; }
+  .project-detail { margin: 8px 0 0; font-size: 15px; line-height: 1.65; color: var(--muted); text-wrap: pretty; }
+  .stack { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 14px 0 0; padding: 0; }
+  .stack li {
+    font-size: 12px;
+    color: var(--muted);
+    padding: 2px 9px;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+  }
+
+  .soon { margin: 0; font-size: 15px; }
+  .all { display: inline-block; margin-top: 14px; font-size: 14px; color: var(--muted); transition: color 0.15s ease; }
+  .all:hover { color: var(--text); }
+
+  .rows { list-style: none; margin: 0; padding: 0; }
+  .rows li {
+    display: grid;
+    grid-template-columns: 22px auto 1fr auto;
+    align-items: center;
+    column-gap: 12px;
+    padding: 9px 0;
+    font-size: 15px;
+  }
+  .rows li + li { border-top: 1px solid var(--rule); }
+  .rows img { width: 22px; height: 22px; border-radius: 5px; object-fit: cover; box-shadow: 0 0 0 1px var(--rule); }
+  .row-main { font-weight: 500; white-space: nowrap; }
+  .note { margin-left: 8px; font-size: 12px; font-weight: 400; color: var(--faint); }
+  .row-sub { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .row-years { color: var(--faint); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+  @media (max-width: 520px) {
+    .rows li { grid-template-columns: 22px 1fr auto; row-gap: 2px; }
+    .row-sub { grid-column: 2 / 4; grid-row: 2; font-size: 14px; }
+  }
+  .aside { margin: 14px 0 0; font-size: 14.5px; line-height: 1.65; }
+  .aside.flush { margin-top: 0; font-size: 15px; }
+</style>

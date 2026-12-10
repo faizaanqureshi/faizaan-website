@@ -1,0 +1,168 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/newsreader/opsz.css';
+@import '@fontsource-variable/newsreader/opsz-italic.css';
+
+:root {
+  --bg: #fbfaf8;
+  --text: #1b1a18;
+  --muted: #6f6c66;
+  --faint: #a3a09a;
+  --rule: #e9e6e0;
+  --hover: #f2f0eb;
+  --link: #1b1a18;
+  --accent: #c2410c;
+  --code-bg: #f4f2ee;
+  --sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --serif: 'Newsreader Variable', ui-serif, Georgia, serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  --measure: 640px;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121211;
+    --text: #ecebe8;
+    --muted: #9c9993;
+    --faint: #6a6863;
+    --rule: #262523;
+    --hover: #1c1b1a;
+    --link: #ecebe8;
+    --accent: #fb923c;
+    --code-bg: #1b1b19;
+  }
+  .astro-code,
+  .astro-code span {
+    color: var(--shiki-dark) !important;
+    background-color: var(--code-bg) !important;
+  }
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: 'cv11', 'ss01';
+}
+
+body { margin: 0; }
+
+::selection { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+
+a { color: var(--link); text-decoration: none; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+img { max-width: 100%; height: auto; display: block; }
+
+.wrap {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Underlined inline links */
+.prose a,
+.inline-link {
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.15s ease;
+}
+.prose a:hover,
+.inline-link:hover { text-decoration-color: currentColor; }
+
+.label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.muted { color: var(--muted); }
+
+/* ---------- Article prose ---------- */
+.prose {
+  font-size: 17px;
+  line-height: 1.75;
+}
+.prose > * + * { margin-top: 1.25em; }
+.prose p, .prose ul, .prose ol { margin-bottom: 0; }
+.prose h2,
+.prose h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  margin: 2.2em 0 0;
+}
+.prose h2 { font-size: 26px; }
+.prose h3 { font-size: 21px; }
+.prose ul, .prose ol { padding-left: 1.3em; }
+.prose li + li { margin-top: 0.4em; }
+.prose li::marker { color: var(--faint); }
+.prose strong { font-weight: 600; }
+.prose blockquote {
+  margin: 1.6em 0;
+  padding-left: 20px;
+  border-left: 2px solid var(--rule);
+  font-family: var(--serif);
+  font-size: 20px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.prose hr { border: 0; border-top: 1px solid var(--rule); margin: 3em 0; }
+.prose :not(pre) > code {
+  font-family: var(--mono);
+  font-size: 0.86em;
+  background: var(--code-bg);
+  padding: 0.15em 0.4em;
+  border-radius: 5px;
+}
+.prose pre {
+  font-family: var(--mono);
+  font-size: 13.5px;
+  line-height: 1.65;
+  padding: 18px 20px;
+  border-radius: 10px;
+  overflow-x: auto;
+  background: var(--code-bg) !important;
+  margin: 1.8em -20px;
+}
+.prose figure { margin: 2.2em 0; }
+.prose figure img { border-radius: 10px; border: 1px solid var(--rule); }
+.prose figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); text-align: center; }
+.prose table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.prose th, .prose td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.prose th { font-weight: 500; color: var(--muted); }
+
+@media (max-width: 640px) {
+  .prose pre { margin-left: -24px; margin-right: -24px; border-radius: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise { animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .rise-2 { animation-delay: 0.06s; }
+  .rise-3 { animation-delay: 0.12s; }
+  .rise-4 { animation-delay: 0.18s; }
+  .rise-5 { animation-delay: 0.24s; }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@media (min-width: 760px) {
+  body.wide .wrap { max-width: 808px; }
+}

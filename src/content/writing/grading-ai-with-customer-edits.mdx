@@ -1,0 +1,47 @@
+---
+title: We grade our AI with our customers’ edits, not benchmarks
+description: Every time someone approves, rewrites or escalates an agent’s work, they leave a label behind. Here’s how we turned those labels into an eval that costs nothing to run.
+date: 2026-12-17
+draft: true
+---
+
+{/* DRAFT. Numbers marked [TK] come from the Compozor evals page once it ships. */}
+
+Compozor is an AI employee for professional firms. It answers client email, chases missing documents and runs each firm’s own workflows, like turning a pile of tax slips into a filled-in workbook. Every piece of that work goes past a person before it reaches a client, at least until the firm decides it doesn’t have to.
+
+For a long time we judged quality the way most teams do: a hand-built test suite and a feeling. The suite was useful. It has 86 cases across nine categories, hard rules checked in code and a model grading everything else. But it measures what we *thought* would go wrong. Firms kept finding new things.
+
+So we stopped asking a benchmark and started asking the people already reviewing the work.
+
+## Every review is a label
+
+When a staff member opens a draft Compozor wrote, they do one of four things:
+
+| They… | What it tells us |
+|---|---|
+| Send it unchanged | The draft was right |
+| Edit, then send | Close, but wrong in a way we can measure |
+| Escalate or reject it | The agent shouldn’t have tried |
+| Ask the client again | A document check we flagged was real |
+
+None of this needs a new model call. It’s already in the database, because the product has to remember what the AI wrote and what the person sent anyway.
+
+## What we measure
+
+- **Sent without changes.** The share of AI drafts a person approved as written: [TK]%.
+- **How much people change.** Edit distance between the AI draft and what went out, so a fixed typo doesn’t count the same as a rewrite.
+- **Caught before anyone saw it.** Workflows go through deterministic checks and then an independent verifier model before a person is asked. We count how often that loop rejected a bad output and the agent fixed it on its own: [TK]%.
+- **Is the confidence honest?** Compozor scores its own confidence before it would send something automatically. If that score means anything, high-confidence drafts should need fewer edits. They do, mostly: [TK].
+- **Flag precision.** When we say “this document looks wrong”, how often were we right? Staff answer that every time they accept a file anyway or ask the client for another.
+
+## What it found
+
+[TK: the two or three failure modes the page surfaced that the hand-built suite never had a case for.]
+
+## What it can’t tell you
+
+Edits are a biased label. A busy person sends a mediocre draft unchanged, and a picky one rewrites a good one. Silence isn’t approval either: an email nobody opened isn’t a pass. We treat the numbers as a trend per firm, not a score, and we still read the worst examples by hand every week.
+
+## Why this matters more than a leaderboard
+
+Benchmarks tell you whether a model is good. Your customers’ edits tell you whether *your product* is, on *their* work, this week. It costs nothing to run, it improves as usage grows, and it points straight at the cases worth adding to the test suite.
