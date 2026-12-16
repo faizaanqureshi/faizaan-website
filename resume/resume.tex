@@ -67,7 +67,7 @@
 \resumeItem{Took over a stalled monitoring dashboard and built the first version in \textbf{18 days}. Simplified a nine-stage design to three workers that recover missed jobs and use an LLM to explain disagreements between model and clinician decisions.}
 \resumeItem{Fixed missing clinician data across \textbf{202,899 results} by correcting a parent-child join. Cut a quadratic query from \textbf{15+ minutes to 8 seconds}. The nightly pipeline now finishes in \textbf{about 14 minutes} after previously timing out at one hour.}
 \resumeItem{Found errors in about \textbf{22\% of reference labels} while evaluating the LLM on 141 cases. Added human review for approvals with blank decision steps and replayed \textbf{344 recorded outputs} to verify that no previous decisions changed.}
-\resumeItem{Traced LLM failures (median \textbf{11 minutes}) to truncated responses at \textbf{128,000 tokens} versus a typical 700. Built and tested a 24,000-token cap, a single retry for invalid output and cancellation of parallel tasks on failure.}
+\resumeItem{Found that failing LLM calls ran for a median of \textbf{11.6 minutes} and generated \textbf{128,000 tokens} versus the usual 700. Built and tested a 24,000-token cap, a single retry and cancellation of parallel tasks on failure.}
 \resumeItem{Built \textbf{cascading cancellation} for AI evaluations so stopping a run aborts unfinished jobs and blocks new child executions.}
 \resumeItem{Led the \textbf{Okta migration across five teams}. Corrected 128 configuration entries to preserve access mappings for 150 systems.}
 \resumeItemListEnd
